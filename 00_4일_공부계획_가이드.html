@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프랑스 작문과 표현 기말고사 — 4일 완성 공부 계획</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #7c3aed;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid transparent; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
+  .btn-print {
+    background: #1e293b; color: #fff; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-print:hover { background: #334155; }
+  .container { max-width: 1020px; margin: 28px auto 60px; padding: 0 20px; }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff; border-radius: 18px; padding: 28px 32px; margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(37,99,235,0.18);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.3px; }
+  .hero p { margin: 0; opacity: 0.92; font-size: 15px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero-badge {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .progress-bar-wrap { flex: 1; min-width: 220px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .progress-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); transition: width .25s ease; }
+  .btn-reset {
+    background: #fff; color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+  }
+  .btn-reset:hover { color: var(--rose); border-color: var(--rose); }
+  h2.section-title { font-size: 19px; margin: 28px 0 14px; display: flex; align-items: center; gap: 8px; }
+  .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .type-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px;
+  }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .t1 { background: #dbeafe; color: #1d4ed8; }
+  .t2 { background: #fae8ff; color: #86198f; }
+  .t3 { background: #fee2e2; color: #be123c; }
+  .t4 { background: #fef3c7; color: #b45309; }
+  .t5 { background: #d1fae5; color: #047857; }
+  .type-card h3 { margin: 2px 0 6px; font-size: 15.5px; }
+  .type-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .day-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .day-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .day-header {
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    background: #f8fafc;
+  }
+  .day-title { display: flex; align-items: center; gap: 10px; }
+  .day-pill {
+    background: var(--primary); color: #fff; font-weight: 800; font-size: 13px;
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .day-pill.d2 { background: var(--accent); }
+  .day-pill.d3 { background: var(--teal); }
+  .day-pill.d4 { background: var(--rose); }
+  .day-title h3 { margin: 0; font-size: 16.5px; }
+  .day-link {
+    text-decoration: none; font-size: 13px; font-weight: 700; color: var(--primary);
+    background: var(--primary-soft); padding: 6px 12px; border-radius: 8px;
+  }
+  .day-link:hover { background: #dbeafe; }
+  .day-body { padding: 14px 20px 18px; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px; padding: 8px 6px;
+    border-bottom: 1px dashed #edf2f7; font-size: 14.5px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0;
+  }
+  .checklist label { cursor: pointer; flex: 1; }
+  .checklist li.done label { text-decoration: line-through; color: var(--muted); }
+  .time-chip {
+    font-size: 12px; font-weight: 700; color: var(--muted); background: #f1f5f9;
+    padding: 2px 8px; border-radius: 6px; margin-right: 6px; white-space: nowrap;
+  }
+  .tip-box {
+    margin-top: 24px; background: var(--amber-soft); border: 1px solid #fde68a;
+    border-radius: 12px; padding: 16px 20px; font-size: 14px;
+  }
+  .tip-box strong { color: #92400e; }
+  @media print {
+    .topnav, .btn-reset { display: none !important; }
+    body { background: #fff; }
+    .hero { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .day-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-links">
+    <a href="00_4일_공부계획_가이드.html" class="active">00. 4일 공부계획</a>
+    <a href="01_본문_완전정복_노트.html">01. 본문 완전정복</a>
+    <a href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴</a>
+    <a href="03_유형5_어휘_파생어_빈칸워크북.html">03. 유형 5 어휘·빈칸</a>
+    <a href="04_실전모의고사_직전치트시트.html">04. 실전 모의고사·치트시트</a>
+    <a href="05_본문_전부빈칸_암기테스트.html">05. 본문 전부 빈칸</a>
+  </div>
+  <button class="btn-print" onclick="window.print()">인쇄 / PDF 저장</button>
+</nav>
+
+<main class="container">
+  <section class="hero">
+    <h1>프랑스 작문과 표현 기말고사 — 4일 완성 가이드</h1>
+    <p>시험 범위: 교재 6과 · 7과 · 8과 본문 및 PPT 전체 | <strong>핵심 원칙: 모든 시험 문제는 본문 내에서 그대로 출제</strong></p>
+    <div class="hero-badges">
+      <span class="hero-badge">6과: Citoyennes Républicaines Révolutionnaires</span>
+      <span class="hero-badge">7과: Au secours, Venise coule !</span>
+      <span class="hero-badge">8과: Chanel (Défilé prêt-à-porter 2019)</span>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>나의 4일 공부 진행률</span>
+        <span id="progress-text">0 / 16 완료 (0%)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <button class="btn-reset" onclick="resetChecks()">체크 초기화</button>
+  </section>
+
+  <h2 class="section-title">출제 5대 유형 한눈에 보기</h2>
+  <section class="type-grid">
+    <div class="type-card">
+      <span class="tag t1">유형 1</span>
+      <h3>간접화법 동사시제 변환</h3>
+      <p>주절 과거 시제일 때 <strong>현재 → 반과거</strong>, <strong>단순미래 → 조건법 현재</strong>. 7과 본문 9단락 &amp; 연습문제 13문항 불규칙 어간 집중 암기.</p>
+    </div>
+    <div class="type-card">
+      <span class="tag t2">유형 2</span>
+      <h3>과거분사·형용사 성수 일치</h3>
+      <p><code>avoir</code>+선행 COD 일치 vs 예외(<code>en</code>, <code>Qu'est-ce que</code>, COI), <code>être</code> 자동사·수동태, 대명동사(<code>se sont succédé</code> 불일치), 영어 차용 형용사 불변(<code>glamour, sexy</code>).</p>
+    </div>
+    <div class="type-card">
+      <span class="tag t3">유형 3</span>
+      <h3>허사의 ne / 부정의 ne 구분·해석</h3>
+      <p>6과 <code>davantage... qu'elles ne le feront</code>, 7과 <code>éviter que... ne se transforme... et ne grimpe plus encore</code>(허사!) vs 실제 부정 <code>ne~pas/plus/jamais/guère</code>.</p>
+    </div>
+    <div class="type-card">
+      <span class="tag t4">유형 4</span>
+      <h3>어휘적 대용 · 문법적 대용 전환</h3>
+      <p>6과 중심(<code>ce livre = ce travail = cette recherche = cet ouvrage</code>, <code>D. Godineau = elle = l'auteure</code>, <code>en politique = dans ce domaine</code>) + 7·8과 지시어·대명사.</p>
+    </div>
+    <div class="type-card">
+      <span class="tag t5">유형 5</span>
+      <h3>본문 빈칸 완성하기</h3>
+      <p>한국어 번역, 불어 동의어(<code>souligner = mettre l'accent sur</code>), 파생어(<code>tri-</code>, <code>-c→-que/-che</code>, 공통어근 <code>côte/fête/bête/hôpital</code>, <code>coudre</code>) 힌트 기반 복원.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">4일 완성 일별 타임테이블 (체크박스는 자동 저장됩니다)</h2>
+  <section class="day-grid">
+    <!-- DAY 1 -->
+    <article class="day-card">
+      <div class="day-header">
+        <div class="day-title">
+          <span class="day-pill">DAY 1</span>
+          <h3>본문 3개 완전 정독 &amp; 출제 포인트 파악</h3>
+        </div>
+        <a class="day-link" href="01_본문_완전정복_노트.html">01. 본문 완전정복 열기 →</a>
+      </div>
+      <div class="day-body">
+        <ul class="checklist">
+          <li><input type="checkbox" id="d1_1"><label for="d1_1"><span class="time-chip">60분</span><strong>6과 본문 정독</strong> — 문장별 직독직해 + 대용표현(<code>ce travail/cette recherche/cet ouvrage</code>) 및 비교급 허사 <code>ne</code> 위치 표시</label></li>
+          <li><input type="checkbox" id="d1_2"><label for="d1_2"><span class="time-chip">60분</span><strong>7과 본문 정독</strong> — 문장별 직독직해 + 9단락 간접화법(<code>pourraient/devraient</code>), 11단락 <code>éviter que... ne</code> 허사 체크</label></li>
+          <li><input type="checkbox" id="d1_3"><label for="d1_3"><span class="time-chip">60분</span><strong>8과 본문 정독</strong> — 문장별 직독직해 + 모든 과거분사·형용사 성수일치(<code>s'est déroulée</code>, <code>se sont succédé</code>, <code>séduite/séduits</code>, <code>offerte</code>, <code>glamour/sexy</code>) 표시</label></li>
+          <li><input type="checkbox" id="d1_4"><label for="d1_4"><span class="time-chip">30분</span><strong>1일차 점검</strong> — 01번 노트에서 '번역 숨기기' 켜고 본문 3개 흐름 빠르게 훑어보기</label></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 2 -->
+    <article class="day-card">
+      <div class="day-header">
+        <div class="day-title">
+          <span class="day-pill d2">DAY 2</span>
+          <h3>유형 1~4 핵심 문법 정리 &amp; 본문 원문 드릴</h3>
+        </div>
+        <a class="day-link" href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴 열기 →</a>
+      </div>
+      <div class="day-body">
+        <ul class="checklist">
+          <li><input type="checkbox" id="d2_1"><label for="d2_1"><span class="time-chip">45분</span><strong>유형 1 (간접화법)</strong> — 불규칙 어간 12개 암기 후, 연습문제 13문항 + 7과 본문·교재 10번 직접 쓰면서 풀이</label></li>
+          <li><input type="checkbox" id="d2_2"><label for="d2_2"><span class="time-chip">60분</span><strong>유형 2 (성수일치)</strong> — 4대 판별 규칙 숙지 후, 본문 3개 + 8과 연습문제 14번(12문항) + 영어 차용어(13번) 전수 풀이</label></li>
+          <li><input type="checkbox" id="d2_3"><label for="d2_3"><span class="time-chip">35분</span><strong>유형 3 (허사/부정 ne)</strong> — 판별 기준 암기 후, 본문·PPT 12문항 구분 및 정확한 한국어 해석 쓰기</label></li>
+          <li><input type="checkbox" id="d2_4"><label for="d2_4"><span class="time-chip">40분</span><strong>유형 4 (어휘적/문법적 대용)</strong> — 대용표현 4분류 정리 후, 6·7·8과 본문 선행사 찾기 &amp; 전환 드릴 완료</label></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 3 -->
+    <article class="day-card">
+      <div class="day-header">
+        <div class="day-title">
+          <span class="day-pill d3">DAY 3</span>
+          <h3>유형 5 어휘·동의어·파생어 암기 &amp; 본문 빈칸 완성</h3>
+        </div>
+        <a class="day-link" href="03_유형5_어휘_파생어_빈칸워크북.html">03. 유형 5 워크북 열기 →</a>
+      </div>
+      <div class="day-body">
+        <ul class="checklist">
+          <li><input type="checkbox" id="d3_1"><label for="d3_1"><span class="time-chip">50분</span><strong>핵심 어휘·동의어 암기</strong> — 6·7·8과 PPT 어휘·동의어·관용표현 표에서 '불어 가리기' 모드로 스펠링/악상 점검</label></li>
+          <li><input type="checkbox" id="d3_2"><label for="d3_2"><span class="time-chip">30분</span><strong>파생어·어원 규칙 암기</strong> — <code>-c→-que/-che</code>, 접두사 <code>tri-</code>, 공통어근(<code>côte/fête/bête/hôpital</code>), <code>-phobie</code>, <code>coudre</code> 활용·직업명사 암기</label></li>
+          <li><input type="checkbox" id="d3_3"><label for="d3_3"><span class="time-chip">60분</span><strong>6·7·8과 본문 빈칸 워크북 풀이</strong> — 한국어/동의어/파생어 힌트만 보고 직접 손으로 써서 채점</label></li>
+          <li><input type="checkbox" id="d3_4"><label for="d3_4"><span class="time-chip">30분</span><strong>틀린 스펠링·악상 재시험</strong> — 틀린 단어만 따로 노트에 3번씩 쓰며 악상(<code>é, è, ê, ç</code>) 교정</label></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DAY 4 -->
+    <article class="day-card">
+      <div class="day-header">
+        <div class="day-title">
+          <span class="day-pill d4">DAY 4</span>
+          <h3>실전 모의고사 (2회분) &amp; 직전 1장 치트시트 최종 마무리</h3>
+        </div>
+        <a class="day-link" href="04_실전모의고사_직전치트시트.html">04. 모의고사·치트시트 열기 →</a>
+      </div>
+      <div class="day-body">
+        <ul class="checklist">
+          <li><input type="checkbox" id="d4_1"><label for="d4_1"><span class="time-chip">45분</span><strong>실전 모의고사 1회</strong> — 정답 가리고 시험 시간 맞춰 전 문항 직접 서술 풀이 → 채점 및 오답 원인 표시</label></li>
+          <li><input type="checkbox" id="d4_2"><label for="d4_2"><span class="time-chip">40분</span><strong>취약 유형 집중 보완</strong> — 1회에서 틀린 유형만 02번/03번 자료로 돌아가 즉시 재풀이</label></li>
+          <li><input type="checkbox" id="d4_3"><label for="d4_3"><span class="time-chip">45분</span><strong>실전 모의고사 2회</strong> — 본문 내 다른 핵심 구문으로 구성된 2회차 실전 테스트 풀이 및 채점</label></li>
+          <li><input type="checkbox" id="d4_4"><label for="d4_4"><span class="time-chip">20분</span><strong>직전 1장 치트시트 최종 암기</strong> — 시험장 들어가기 직전까지 함정 TOP 10 &amp; 불규칙 어간 최종 회독</label></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <div class="tip-box">
+    <strong>고득점 핵심 팁:</strong> 프랑스어 서술형·빈칸 시험은 <strong>① 악상(<code>é / è / ê / ç</code>)</strong>, <strong>② 과거분사·형용사 어미(<code>-e / -s / -es</code>)</strong>, <strong>③ 조건법 현재(<code>-rait / -raient</code>) vs 단순미래(<code>-ra / -ront</code>) 혼동</strong>에서 감점이 가장 많이 발생합니다. 눈으로만 보지 말고 반드시 Day 2~4 드릴과 모의고사를 종이에 직접 쓰면서 확인하세요!
+  </div>
+</main>
+
+<script>
+  const STORAGE_KEY = 'fr_final_4day_checks_v1';
+  const boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+
+  function loadChecks() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    boxes.forEach(b => {
+      b.checked = !!saved[b.id];
+      b.closest('li').classList.toggle('done', b.checked);
+    });
+    updateProgress();
+  }
+
+  function saveChecks() {
+    const data = {};
+    boxes.forEach(b => { data[b.id] = b.checked; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = boxes.length;
+    const done = Array.from(boxes).filter(b => b.checked).length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progress-text').textContent = `${done} / ${total} 완료 (${pct}%)`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+  }
+
+  function resetChecks() {
+    if (!confirm('체크리스트를 모두 초기화할까요?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    loadChecks();
+  }
+
+  boxes.forEach(b => {
+    b.addEventListener('change', () => {
+      b.closest('li').classList.toggle('done', b.checked);
+      saveChecks();
+    });
+  });
+
+  loadChecks();
+</script>
+</body>
+</html>
