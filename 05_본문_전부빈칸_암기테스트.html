@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05. 본문 전부 빈칸 암기 테스트 (클릭 정답)</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-soft: #eff6ff;
+    --v-bg: #ecfdf5; --v-bd: #10b981; --v-tx: #047857;
+    --g-bg: #eff6ff; --g-bd: #3b82f6; --g-tx: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 10px 18px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
+  .btn-dark {
+    background: #1e293b; color: #fff; border: none; border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .container { max-width: 1080px; margin: 22px auto 64px; padding: 0 18px; }
+  .header-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 16px;
+  }
+  .header-box h1 { margin: 0 0 6px; font-size: 23px; }
+  .header-box p { margin: 0; opacity: 0.92; font-size: 14.5px; }
+  .toolbar {
+    position: sticky; top: 53px; z-index: 90;
+    background: rgba(246,248,251,0.96); backdrop-filter: blur(6px);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .tb-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    border: 1px solid #cbd5e1; background: #fff; color: #334155;
+    padding: 6px 11px; border-radius: 8px; font-size: 12.8px; font-weight: 700; cursor: pointer; transition: .12s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.v-on { background: #059669; color: #fff; border-color: #059669; }
+  .btn.g-on { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .stat-pill {
+    font-size: 12.8px; font-weight: 800; color: #0f172a;
+    background: #e2e8f0; padding: 5px 11px; border-radius: 999px;
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+  .para-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .para-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+  }
+  .para-num {
+    font-size: 12px; font-weight: 800; color: var(--primary);
+    background: var(--primary-soft); padding: 2px 10px; border-radius: 999px;
+  }
+  .fr-text {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16.5px; line-height: 2.95; color: #0f172a; margin: 0 0 12px;
+    word-break: keep-all;
+  }
+  .bk-wrap {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: baseline; margin: 0 2px; line-height: 1.2;
+  }
+  .bk {
+    display: inline-block; cursor: pointer; user-select: none;
+    border-radius: 6px; padding: 1px 7px; font-family: Georgia, serif; font-weight: 700;
+    border-bottom: 2px solid #94a3b8; transition: all .14s ease;
+    line-height: 1.45; text-align: center;
+  }
+  /* 숨김 상태 */
+  .bk.hidden {
+    color: transparent !important;
+    background: #e2e8f0;
+    border-bottom: 2.5px solid #475569;
+  }
+  .bk.hidden[data-t="v"] { background: #d1fae5; border-bottom-color: #059669; }
+  .bk.hidden[data-t="g"] { background: #dbeafe; border-bottom-color: #2563eb; }
+  .bk.hidden:hover { filter: brightness(0.95); transform: translateY(-1px); }
+  /* 정답 보임 상태 */
+  .bk.shown[data-t="v"] {
+    background: var(--v-bg); color: var(--v-tx); border-bottom-color: var(--v-bd);
+  }
+  .bk.shown[data-t="g"] {
+    background: var(--g-bg); color: var(--g-tx); border-bottom-color: var(--g-bd);
+  }
+  .bk-hint {
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    font-size: 10.5px; font-weight: 600; color: #64748b;
+    margin-top: 2px; line-height: 1.2; text-align: center;
+    white-space: nowrap;
+  }
+  body.hide-hints .fr-text { line-height: 2.2; }
+  body.hide-hints .bk-hint { display: none; }
+  .ko-text {
+    background: #f8fafc; border-left: 3px solid #94a3b8; padding: 9px 13px;
+    border-radius: 0 8px 8px 0; font-size: 13.8px; color: #475569; margin-top: 8px;
+  }
+  body.hide-ko .ko-text { display: none; }
+  .legend { display: flex; gap: 12px; font-size: 12.5px; margin-top: 10px; flex-wrap: wrap; }
+  .lg-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+  @media print {
+    .topnav, .toolbar, .tabs { display: none !important; }
+    .chapter { display: block !important; page-break-after: always; }
+    .para-card { break-inside: avoid; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-links">
+    <a href="00_4일_공부계획_가이드.html">00. 4일 공부계획</a>
+    <a href="01_본문_완전정복_노트.html">01. 본문 완전정복</a>
+    <a href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴</a>
+    <a href="03_유형5_어휘_파생어_빈칸워크북.html">03. 유형 5 어휘·빈칸</a>
+    <a href="04_실전모의고사_직전치트시트.html">04. 실전 모의고사·치트시트</a>
+    <a href="05_본문_전부빈칸_암기테스트.html" class="active">05. 본문 전부 빈칸</a>
+  </div>
+  <button class="btn-dark" onclick="window.print()">인쇄 / PDF</button>
+</nav>
+
+<main class="container">
+  <section class="header-box">
+    <h1>05. 6·7·8과 본문 전부 빈칸 암기 테스트</h1>
+    <p>6과·7과·8과 독해 PPT에 수록된 <strong>모든 단어·관용표현·문법·성수일치·대용어</strong>를 빈칸으로 뚫었습니다. 각 빈칸을 <strong>클릭하면 정답이 보이고</strong>, 다시 클릭하면 가려집니다.</p>
+    <div class="legend">
+      <span><span class="lg-dot" style="background:#a7f3d0;border:1px solid #059669"></span>초록: 단어 · 숙어 · 관용표현</span>
+      <span><span class="lg-dot" style="background:#bfdbfe;border:1px solid #2563eb"></span>파랑: 문법 · 성수일치 · 시제 · 대용어 · 허사 ne</span>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch6', this)">6과 본문 빈칸</button>
+    <button class="tab-btn" onclick="showTab('ch7', this)">7과 본문 빈칸</button>
+    <button class="tab-btn" onclick="showTab('ch8', this)">8과 본문 빈칸</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <button class="btn" onclick="setMode('all-hide')">전부 가리기</button>
+      <button class="btn" onclick="setMode('v-hide')">어휘만 가리기</button>
+      <button class="btn" onclick="setMode('g-hide')">문법만 가리기</button>
+      <button class="btn" onclick="setMode('all-show')">정답 모두 보기</button>
+    </div>
+    <div class="tb-group">
+      <button class="btn on" id="btn-hint" onclick="toggleHints()">힌트 표시 중</button>
+      <button class="btn on" id="btn-ko" onclick="toggleKo()">번역 표시 중</button>
+      <span class="stat-pill" id="stat-pill">확인: 0 / 0</span>
+    </div>
+  </div>
+
+  <!-- ================= 6과 ================= -->
+  <section id="ch6" class="chapter active">
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 1단락</span></div>
+      <p class="fr-text">
+        Voici un excellent livre qui <span class="bk" data-t="g" data-h="사물주어:~될 필요가 있다">demanderait à</span> <span class="bk" data-t="v" data-h="재출간되다">être réédité</span>. Dans <span class="bk" data-t="g" data-h="어휘적 대용(=ce livre)">ce travail</span>, D. Godineau <span class="bk" data-t="v" data-h="~하려고 애쓰다">cherche à</span> définir, <span class="bk" data-t="v" data-h="~로부터">à partir des</span> <span class="bk" data-t="v" data-h="고문서·기록">archives</span> de la police, <span class="bk" data-t="g" data-h="보어(la place 여단)">quelle</span> était <span class="bk" data-t="v" data-h="당시에">à cette époque</span> la place des femmes en politique et <span class="bk" data-t="g" data-h="보어(leurs relations 여복)">quelles</span> étaient <span class="bk" data-t="g" data-h="문법적 대용(des femmes)">leurs</span> relations avec les hommes <span class="bk" data-t="g" data-h="어휘적 대용(=en politique)">dans ce domaine</span>.
+      </p>
+      <div class="ko-text">여기에 재출간될 만한 훌륭한 책이 한 권 있다. 이 저작에서 D. 고디노는 경찰 고문서 기록을 바탕으로, 그 시대에 정치 영역에서 여성의 위치가 어떠했는지 그리고 이 분야에서 남성들과의 관계가 어떠했는지를 규명하고자 한다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 2단락</span></div>
+      <p class="fr-text">
+        Dans une première partie, <span class="bk" data-t="g" data-h="문법적 대용(Godineau)">elle</span> nous <span class="bk" data-t="v" data-h="생생하게 묘사하다">dépeint</span> la <span class="bk" data-t="v" data-h="일상생활">vie quotidienne</span> des femmes du <span class="bk" data-t="v" data-h="파리 하층민">petit peuple parisien</span> pendant la <span class="bk" data-t="v" data-h="혁명기간">période révolutionnaire</span>. Elle <span class="bk" data-t="v" data-h="강조하다">souligne</span> <span class="bk" data-t="g" data-h="동격 접속사:~라는 사실">le fait qu'</span>à cette époque, les femmes, <span class="bk" data-t="g" data-h="관대(beaucoup de)">dont</span> beaucoup <span class="bk" data-t="g" data-h="반과거(travailler)">travaillaient</span>, <span class="bk" data-t="g" data-h="반과거(vivre)">vivaient</span> <span class="bk" data-t="v" data-h="~보다 더 많이">davantage</span> <span class="bk" data-t="v" data-h="외부에">à l'extérieur</span>, dans l'<span class="bk" data-t="v" data-h="공공장소">espace public</span>, qu'elles <span class="bk" data-t="g" data-h="비교급 허사의 ne">ne</span> <span class="bk" data-t="g" data-h="대동사 le faire(미래)">le feront</span> cinquante ans plus tard. Napoléon et le Code de la famille <span class="bk" data-t="g" data-h="전미래(남복 일치)">seront passés</span> par là !
+      </p>
+      <div class="ko-text">첫 번째 부분에서 그녀는 혁명기 동안 파리 하층민 여성들의 일상생활을 생생하게 묘사한다. 그녀는 그 당시에 여성들—그중 상당수가 일을 했는데—이 50년 뒤에 그렇게 할 것보다 훨씬 더 많이 외부의 공공 공간에서 생활했다는 사실을 강조한다. 나폴레옹과 가족법이 그 사이를 지나갔을 것이기 때문이다!</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 3단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="g" data-h="어휘적 대용(Godineau)">L'auteure</span> <span class="bk" data-t="v" data-h="들어가다">entre</span> ensuite <span class="bk" data-t="v" data-h="주제의 핵심으로">dans le vif du sujet</span> : <span class="bk" data-t="g" data-h="문법적 대용(Godineau)">elle</span> <span class="bk" data-t="v" data-h="증명하다">démontre</span> très bien que, <span class="bk" data-t="v" data-h="~의 시작부터">dès le début de</span> la Révolution, les femmes sont <span class="bk" data-t="g" data-h="여복 일치">présentes</span>. Par exemple, <span class="bk" data-t="v" data-h="~의 때">lors des</span> journées des 5 et 6 octobre 1789, quand <span class="bk" data-t="g" data-h="문법적 대용(femmes)">elles</span> vont à Versailles pour demander du pain au Roi et <span class="bk" data-t="g" data-h="COD 대명사(le Roi)">le</span> ramener à Paris, elles sont <span class="bk" data-t="v" data-h="~의 선두에">en tête du</span> <span class="bk" data-t="v" data-h="행렬">cortège</span>.
+      </p>
+      <div class="ko-text">이어서 저자는 주제의 핵심으로 들어간다. 그녀는 혁명 초기부터 여성들이 현장에 존재했음을 매우 잘 증명한다. 예를 들어 1789년 10월 5일과 6일, 여성들이 국왕에게 빵을 요구하고 그를 파리로 데려오기 위해 베르사유로 갔을 때, 그들은 행렬의 선두에 서 있다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 4단락</span></div>
+      <p class="fr-text">
+        D. Godineau explique comment <span class="bk" data-t="g" data-h="être 자동사(la Société 여단)">est née</span> en mai 1793 la Société des Citoyennes Républicaines Révolutionnaires ; elle <span class="bk" data-t="v" data-h="회고하다">retrace</span> très <span class="bk" data-t="v" data-h="상세하게">minutieusement</span> les relations <span class="bk" data-t="g" data-h="목적격 관대">que</span> <span class="bk" data-t="g" data-h="지시형용사 대용">cette Société</span> <span class="bk" data-t="v" data-h="유지하다/맺다">entretient</span> avec les différents groupes révolutionnaires et comment ces relations <span class="bk" data-t="v" data-h="발전/변화하다">évoluent</span> <span class="bk" data-t="v" data-h="몇 달 동안">au cours des mois</span>. D'abord assez bien <span class="bk" data-t="g" data-h="수동 분사구문(여복)">acceptées</span> par les hommes, les « <span class="bk" data-t="v" data-h="뜨개질하는 여자들">tricoteuses</span> », qui <span class="bk" data-t="v" data-h="참석하다">assistent</span> depuis les <span class="bk" data-t="v" data-h="방청석">tribunes</span> à toutes les discussions, <span class="bk" data-t="v" data-h="불편해하지 않다">ne se gênent pas</span> pour <span class="bk" data-t="v" data-h="개입하다">intervenir</span>, souvent <span class="bk" data-t="v" data-h="격렬하게">vigoureusement</span> ! Elles <span class="bk" data-t="v" data-h="마침내 ~에 이르다">finiront par</span> <span class="bk" data-t="g" data-h="5형식 수동(club 남단)">voir leur club interdit</span> <span class="bk" data-t="g" data-h="1793년 가을에(특정시점)">à l'automne 1793</span>. Le <span class="bk" data-t="v" data-h="보고자/조사위원">rapporteur</span> du <span class="bk" data-t="v" data-h="치안위원회">Comité de Sûreté générale</span> <span class="bk" data-t="v" data-h="담화문을 발표하다">prononce un discours</span> devant la <span class="bk" data-t="v" data-h="국민공회">Convention</span> <span class="bk" data-t="g" data-h="관대(discours)">dans lequel</span> il rappelle la « <span class="bk" data-t="v" data-h="본성">nature</span> » des femmes (la <span class="bk" data-t="v" data-h="온화함">douceur</span>, le <span class="bk" data-t="v" data-h="헌신">dévouement</span>, la <span class="bk" data-t="v" data-h="자비">charité</span> et non le <span class="bk" data-t="v" data-h="이성적 사유">raisonnement</span>) qui <span class="bk" data-t="g" data-h="COI(=aux femmes)">leur</span> <span class="bk" data-t="v" data-h="금지하다">interdit</span>, toujours <span class="bk" data-t="v" data-h="본성상">par « nature »</span>, d'<span class="bk" data-t="v" data-h="정치적 직무를 수행하다">exercer des fonctions politiques</span>. Elles doivent donc <span class="bk" data-t="v" data-h="역할을 다하다">remplir</span> leur <span class="bk" data-t="v" data-h="본분">rôle naturel</span> : <span class="bk" data-t="g" data-h="지시대명사(=rôle)">celui</span> d'épouse et de mère. Et <span class="bk" data-t="v" data-h="집에 있다">rester à la maison</span> !
+      </p>
+      <div class="ko-text">D. 고디노는 1793년 5월 '혁명공화국 여성협회'가 어떻게 탄생했는지 설명한다. 그녀는 이 협회가 여러 혁명 단체들과 어떤 관계를 유지했는지, 그리고 이 관계가 몇 달 동안 어떻게 변화했는지 매우 세밀하게 회고한다. 처음에는 남성들에게 꽤 잘 받아들여졌던 '뜨개질하는 여성들'은 방청석에서 모든 토론을 참관하며, 종종 격렬하게 개입하는 것을 전혀 꺼리지 않는다! 그들은 마침내 1793년 가을 자신들의 클럽이 금지당하는 것을 보게 된다. 치안위원회 보고자는 국민공회 앞에서 담화를 발표하여, 여성의 '본성'(이성적 추론이 아니라 온화함, 헌신, 자애)을 상기시키는데, 이 본성이 여성들에게 공직을 수행하는 것을 금한다. 따라서 여성들은 천성적 역할, 즉 아내와 어머니의 역할을 다하고 집에 머물러야 한다는 것이다!</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 5단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="g" data-h="어휘적 대용(=ce livre)">Cette recherche</span> nous <span class="bk" data-t="v" data-h="허가하다">permet</span> de mieux comprendre <span class="bk" data-t="g" data-h="의문사:누구였는지">qui étaient</span> ces femmes révolutionnaires : elles <span class="bk" data-t="v" data-h="~에 속하다">appartiennent</span> le plus souvent au monde du <span class="bk" data-t="v" data-h="소상공인">petit commerce</span>, sont <span class="bk" data-t="v" data-h="자유로운">libres</span> (elles <span class="bk" data-t="v" data-h="밥벌이를 하다">gagnent leur vie</span> et n'ont généralement pas <span class="bk" data-t="g" data-h="부정문 관사 de">de</span> <span class="bk" data-t="v" data-h="부양가족">charge de famille</span>). Elles <span class="bk" data-t="v" data-h="말주변이 좋다">n'ont pas leur langue dans la poche</span> et <span class="bk" data-t="g" data-h="~할 줄 알다(connaître X)">savent</span> en général lire et écrire... L'auteure <span class="bk" data-t="v" data-h="의문점을 제기하다">soulève un point très curieux</span> : <span class="bk" data-t="g" data-h="A하는데 반해">alors qu'</span>elles <span class="bk" data-t="v" data-h="~를 요구하다">exigent de</span> pouvoir <span class="bk" data-t="v" data-h="무기를 소지하다">porter les armes</span>, d'aller <span class="bk" data-t="v" data-h="싸우다">se battre</span>, de <span class="bk" data-t="v" data-h="공공토론에 참여하다">participer aux débats publics</span>, elles ne <span class="bk" data-t="v" data-h="요구하다(미래)">revendiqueront</span> pas <span class="bk" data-t="v" data-h="투표권">le droit de vote</span>.
+      </p>
+      <div class="ko-text">이 연구는 우리가 이 혁명 여성들이 누구였는지 더 잘 이해하게 해준다. 그들은 대개 소상공인 계층에 속하며 자유롭다(스스로 생계를 꾸리고 대체로 부양가족이 없다). 그들은 말주변이 좋으며 일반적으로 읽고 쓸 줄 안다. 저자는 매우 흥미로운 의문점을 제기한다. 그들은 무기를 소지하고, 싸우러 나가고, 공공 토론에 참여할 수 있기를 요구하는 반면, 투표권은 요구하지 않을 것이다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">6과 — 6~7단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="g" data-h="어휘적 대용(=ce livre)">Cet ouvrage</span> <span class="bk" data-t="v" data-h="매우 잘">fort bien</span> écrit, <span class="bk" data-t="g" data-h="결코 ~하지 않은">n'est jamais</span> <span class="bk" data-t="v" data-h="현학적인(=prétentieux)">pédant</span> ou <span class="bk" data-t="v" data-h="무거운(=lourd)">pesant</span>. C'est <span class="bk" data-t="v" data-h="정보의 보물창고">une mine d'informations</span> <span class="bk" data-t="g" data-h="B에게만큼 A에게도">aussi bien pour</span> les <span class="bk" data-t="v" data-h="역사학자">historiens</span> <span class="bk" data-t="g" data-h="aussi bien... que">que pour</span> <span class="bk" data-t="v" data-h="일반 대중">le grand public</span>.<br>
+        <span class="bk" data-t="v" data-h="언급하다">Mentionnons</span> <span class="bk" data-t="v" data-h="끝으로">pour finir</span> les <span class="bk" data-t="g" data-h="수많은(여복)">nombreuses</span> <span class="bk" data-t="v" data-h="색인/부록">annexes</span> (<span class="bk" data-t="v" data-h="연대기">chronologie</span> détaillée des événements de 1793, documents <span class="bk" data-t="g" data-h="extraire pp.(남복)">extraits</span> <span class="bk" data-t="g" data-h="de+les 축약">des</span> archives de la police parisienne, <span class="bk" data-t="v" data-h="초상화">portraits</span> d'<span class="bk" data-t="v" data-h="약 20여 명의">une vingtaine de</span> femmes révolutionnaires...) qui <span class="bk" data-t="v" data-h="가져오다">apportent</span> de <span class="bk" data-t="v" data-h="귀중한">précieux</span> <span class="bk" data-t="v" data-h="추가정보">compléments d'information</span>.
+      </p>
+      <div class="ko-text">매우 잘 쓰인 이 저서는 결코 현학적이라거나 둔중하지 않다. 역사가들에게뿐만 아니라 일반 대중에게도 정보의 보고(보물창고)이다. 끝으로 귀중한 추가 정보를 제공하는 수많은 부록(1793년 사건의 상세한 연대기, 파리 경시청 고문서에서 발췌한 자료들, 20여 명의 혁명 여성 인물 초상 등)을 언급하자.</div>
+    </article>
+  </section>
+
+  <!-- ================= 7과 ================= -->
+  <section id="ch7" class="chapter">
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 1단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="v" data-h="도와주세요">Au secours</span>, Venise <span class="bk" data-t="v" data-h="가라앉다">coule</span> !<br>
+        Je <span class="bk" data-t="g" data-h="대과거(여단 일치)">n'étais pas retournée</span> à Venise <span class="bk" data-t="g" data-h="15년 전부터(계속)">depuis quinze ans</span> et je <span class="bk" data-t="v" data-h="~를 기뻐하다(반과거)">me réjouissais de</span> revoir cette ville <span class="bk" data-t="v" data-h="멋진">merveilleuse</span>. Un week-end <span class="bk" data-t="v" data-h="연인끼리">en amoureux</span>. Cela a été <span class="bk" data-t="v" data-h="찬물을 끼얹은 듯한 실망">une douche froide</span> <span class="bk" data-t="v" data-h="맑은 날씨에도 불구하고">malgré le temps ensoleillé</span>. Je ne crois pas que j'<span class="bk" data-t="g" data-h="중성대명사(=à Venise)">y</span> retournerai un jour... comme dit la chanson. <span class="bk" data-t="g" data-h="감탄문(여단)">Quelle</span> <span class="bk" data-t="v" data-h="실망">déception</span> !
+      </p>
+      <div class="ko-text">도와주세요, 베네치아가 가라앉고 있어요! 나는 15년 동안 베네치아에 다시 가보지 않았고 이 멋진 도시를 다시 보게 되어 기뻤다. 연인끼리의 주말여행이었다. 화창한 날씨에도 불구하고 그것은 찬물을 끼얹은 듯한 큰 실망이었다. 언젠가 다시 그곳에 돌아갈 것 같지 않다... 얼마나 실망스러운가!</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 2~3단락</span></div>
+      <p class="fr-text">
+        D'accord, <span class="bk" data-t="g" data-h="~는 사실이다">c'est vrai que</span> le <span class="bk" data-t="v" data-h="기후변화">changement climatique</span> <span class="bk" data-t="v" data-h="촉진하다">favorise</span> les crues régulières, que la ville <span class="bk" data-t="g" data-h="수동태(la ville 여단)">est construite</span> <span class="bk" data-t="v" data-h="말뚝/필로티 구조로">sur pilotis</span> et que le <span class="bk" data-t="v" data-h="소금">sel</span> <span class="bk" data-t="v" data-h="부식시키다">ronge</span> les <span class="bk" data-t="v" data-h="토대·기반">fondements</span> des palais...<br>
+        Tout cela est vrai mais <span class="bk" data-t="v" data-h="관광객 대거 유입">l'afflux massif de touristes</span> <span class="bk" data-t="v" data-h="차지하다">compte</span> aussi <span class="bk" data-t="v" data-h="~에서 중요한 비중을">pour beaucoup dans</span> la <span class="bk" data-t="v" data-h="악화/훼손">dégradation</span> de la ville. <span class="bk" data-t="v" data-h="극심한 교통체증">Embouteillages monstres</span> sur le Grand Canal <span class="bk" data-t="v" data-h="하루종일">du matin au soir</span>, <span class="bk" data-t="g" data-h="수 톤의 쓰레기(무관사+복수)">tonnes de déchets</span> dans les rues et dans l'eau, <span class="bk" data-t="v" data-h="지속적인 소음">bruit continu</span>, <span class="bk" data-t="v" data-h="떠밀림/혼잡">bousculades</span>...
+      </p>
+      <div class="ko-text">맞다, 기후변화가 잦은 침수를 부추기고, 도시가 말뚝(필로티) 위에 지어졌으며, 소금이 궁전들의 토대를 부식시키고 있다는 것은 사실이다. 그 모든 것이 사실이지만 관광객의 대규모 쇄도 역시 도시의 훼손에 큰 비중을 차지한다. 대운하의 극심한 교통체증, 수 톤의 쓰레기, 지속적인 소음, 떠밀림...</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 4~5단락</span></div>
+      <p class="fr-text">
+        Venise, 50 000 habitants (il y <span class="bk" data-t="g" data-h="중성대명사(=d'habitants)">en</span> avait le <span class="bk" data-t="v" data-h="3배">triple</span> à l'époque de Casanova) mais 30 <span class="bk" data-t="g" data-h="수백만 명의(무관사)">millions de</span> touristes <span class="bk" data-t="v" data-h="매년">chaque année</span>. 30 millions. Un vrai <span class="bk" data-t="v" data-h="쓰나미/쇄도">raz-de-marée</span> ! Des <span class="bk" data-t="v" data-h="무리/떼">hordes</span> de touristes qui <span class="bk" data-t="v" data-h="떼지어 모이다">se massent</span> <span class="bk" data-t="g" data-h="대명사 모두([s]발음)">tous</span> aux mêmes endroits : la place Saint-Marc, le Pont des Soupirs, le Rialto...<br>
+        Parmi ces touristes, en effet, beaucoup sont <span class="bk" data-t="v" data-h="바쁜/서두르는">pressés</span>. Ils <span class="bk" data-t="v" data-h="내리다">descendent</span> souvent <span class="bk" data-t="v" data-h="~에서">de</span> ces <span class="bk" data-t="v" data-h="흉칙한 대형 유람선">paquebots de croisière monstrueux</span> qui « <span class="bk" data-t="v" data-h="도시를 돌다">font</span> » cinq ou six villes en cinq jours ; les <span class="bk" data-t="v" data-h="승객">passagers</span> <span class="bk" data-t="g" data-h="오직 ~뿐">ne</span> sont à Venise <span class="bk" data-t="g" data-h="ne~que">que</span> pour quelques heures et sont <span class="bk" data-t="v" data-h="지친">épuisés</span>, pauvre <span class="bk" data-t="v" data-h="무리/떼">troupeau</span> <span class="bk" data-t="v" data-h="노련하게 이끌리는">mené de main de maître</span> par quelque guide qui <span class="bk" data-t="v" data-h="헐레벌떡 뛰어다니다">cavale</span> <span class="bk" data-t="v" data-h="무리 선두에서">en tête du groupe</span>, <span class="bk" data-t="v" data-h="펼친 우산">parapluie ouvert</span> <span class="bk" data-t="v" data-h="~의 표시로">en signe de</span> <span class="bk" data-t="v" data-h="집결">ralliement</span>. Ils <span class="bk" data-t="v" data-h="숨돌릴 틈조차 없다">n'ont pas le temps de souffler</span>... sauf pour s'arrêter dans quelque boutique de souvenirs, souvenirs <span class="bk" data-t="v" data-h="싸구려">de pacotille</span> presque toujours <span class="bk" data-t="g" data-h="제조된(남복 일치)">fabriqués</span> en Chine.
+      </p>
+      <div class="ko-text">베네치아, 주민 5만 명(카사노바 시대에는 그 세 배였다)에 매년 3천만 명의 관광객. 진정한 쓰나미다! 모두 같은 장소에 떼 지어 몰려드는 관광객 무리들... 이 관광객들 중 상당수는 서두른다. 5일 만에 5~6개 도시를 도는 흉칙한 대형 유람선에서 내린 승객들은 지쳐 있고, 가이드에게 이끌리며 숨 돌릴 틈조차 없다... 거의 항상 중국산 싸구려 기념품을 파는 가게에 들를 때만 빼고.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 6~8단락</span></div>
+      <p class="fr-text">
+        Comme les citoyens d'autres villes, Barcelone, Palma, Rome, Florence, Dubrovnik, <span class="bk" data-t="g" data-h="소유 관대(d'autres villes)">dont</span> la « <span class="bk" data-t="v" data-h="관광객 혐오현상">touristophobie</span> » <span class="bk" data-t="v" data-h="신문 1면을 장식하다">fait les gros titres des journaux</span> régulièrement, les Vénitiens <span class="bk" data-t="v" data-h="집처럼 편안함을 못 느끼다">ne se sentent plus chez eux</span> et <span class="bk" data-t="v" data-h="~하기를 거부하다">refusent de</span> <span class="bk" data-t="g" data-h="5형식 수동(leur cité 여단)">voir leur cité transformée</span> en <span class="bk" data-t="v" data-h="놀이공원">parc d'attractions</span>, en musée.<br>
+        « On veut <span class="bk" data-t="v" data-h="다시 만들다">refaire</span> de notre ville une vraie ville, une ville <span class="bk" data-t="v" data-h="살기 좋은(←vivre)">vivable</span>, humaine », disent-ils. Ils <span class="bk" data-t="v" data-h="~에게 호소하다">en appellent à</span> la <span class="bk" data-t="v" data-h="시청/시 당국">municipalité</span>. Mais que peut-on faire ?<br>
+        <span class="bk" data-t="v" data-h="첫째로">D'abord</span>, <span class="bk" data-t="v" data-h="멀리 떼어놓다">éloigner</span> les paquebots. <span class="bk" data-t="g" data-h="가장 큰 위협 중 하나">L'une des plus grandes menaces</span> <span class="bk" data-t="v" data-h="~에서 나오다">vient</span> en effet <span class="bk" data-t="v" data-h="venir de">de</span> l'afflux des paquebots de croisière, <span class="bk" data-t="v" data-h="진정한 떠다니는 빌딩">véritables immeubles flottants</span> qui <span class="bk" data-t="v" data-h="전혀 걱정하지 않다">ne se soucient guère</span> <span class="bk" data-t="g" data-h="de+les 축약">des</span> <span class="bk" data-t="v" data-h="파도">vagues</span> qu'ils provoquent <span class="bk" data-t="g" data-h="제롱디프(동시동작)">en entrant</span> chaque jour dans la <span class="bk" data-t="v" data-h="베네치아 석호">lagune</span> et qui amènent avec eux plusieurs <span class="bk" data-t="g" data-h="수천 명의(무관사)">milliers de</span> passagers.
+      </p>
+      <div class="ko-text">관광객 혐오 현상이 신문 1면을 장식하는 다른 도시 시민들처럼, 베네치아 주민들도 더 이상 집처럼 편안함을 느끼지 못하며 도시가 놀이공원으로 변모하는 것을 거부한다. "우리 도시를 다시 살기 좋고 인간적인 도시로 만들고 싶습니다." 첫째로, 대형 유람선을 멀리 떼어놓는 것이다. 가장 큰 위협 중 하나는 매일 석호로 들어오며 일으키는 파도에 전혀 신경 쓰지 않는 떠다니는 빌딩 같은 크루즈 유람선에서 온다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 9~10단락</span></div>
+      <p class="fr-text">
+        Les Vénitiens <span class="bk" data-t="g" data-h="아무리 항의해 봤자 소용없다">ont beau protester</span> <span class="bk" data-t="v" data-h="여러 해 전부터">depuis des années</span>, ils <span class="bk" data-t="v" data-h="~에 부딪히다">se heurtent au</span> très <span class="bk" data-t="v" data-h="강력한">puissant</span> lobby des <span class="bk" data-t="v" data-h="여행사">agences de tourisme</span>. <span class="bk" data-t="v" data-h="하지만">Cependant</span>, on peut <span class="bk" data-t="g" data-h="바라다(+직설법)">espérer que</span> les choses vont enfin <span class="bk" data-t="v" data-h="움직이다">bouger</span> : la municipalité <span class="bk" data-t="g" data-h="주절 과거">a décidé que</span> les très gros bateaux ne <span class="bk" data-t="g" data-h="조건법 현재(←pourront)">pourraient</span> plus traverser Venise et <span class="bk" data-t="g" data-h="조건법 현재(←devront)">devraient</span> <span class="bk" data-t="v" data-h="접안하다(←côte)">accoster</span> à leur nouveau terminal, au port industriel de la Marghera.<br>
+        <span class="bk" data-t="v" data-h="이어서">Ensuite</span>, <span class="bk" data-t="v" data-h="대중을 분산시키다">canaliser les foules</span>. <span class="bk" data-t="v" data-h="2018년 봄에">Au printemps 2018</span>, par exemple, <span class="bk" data-t="v" data-h="인파가 가장 붐비는 때">au moment de la plus grande affluence</span>, les touristes <span class="bk" data-t="g" data-h="수동태 복합과거(남복)">ont été obligés d'</span><span class="bk" data-t="v" data-h="경로를 이용하다">emprunter des itinéraires</span> spécifiques pour <span class="bk" data-t="v" data-h="~에 도달하다">rejoindre</span> les <span class="bk" data-t="g" data-h="가장 유명한 장소들(lieu 복수)">lieux les plus célèbres</span> de la ville, comme la place Saint-Marc ou le pont du Rialto. Et de <span class="bk" data-t="g" data-h="내버려 두다/허용하다">laisser</span> les Vénitiens un peu respirer. <span class="bk" data-t="v" data-h="심지어 ~하는 것까지 논의 중">Il est même question de</span> <span class="bk" data-t="g" data-h="유료화하다(남복 일치)">rendre payants</span> les places ou les ponts les plus <span class="bk" data-t="g" data-h="남복 일치">visités</span>, comme la place Saint-Marc, par exemple.
+      </p>
+      <div class="ko-text">베네치아 주민들이 수년간 아무리 항의해 봤자 소용없었고, 강력한 여행사 로비에 부딪힌다. 하지만 시 당국은 초대형 선박들이 더 이상 베네치아를 통과할 수 없고 마르게라 산업항 새 터미널에 접안해야 한다고 결정했다. 다음으로 인파를 분산시키는 것이다. 2018년 봄 가장 혼잡한 시기에 관광객들은 지정된 경로를 이용해야만 했다. 심지어 가장 방문객이 많은 광장이나 다리를 유료화하는 것까지 논의되고 있다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">7과 — 11~12단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="v" data-h="마지막으로">Enfin</span>, <span class="bk" data-t="v" data-h="제한하다">limiter</span> les <span class="bk" data-t="v" data-h="공급/제공">offres</span> de <span class="bk" data-t="v" data-h="관광용 숙소">logements touristiques</span>. Depuis 2017, la <span class="bk" data-t="v" data-h="신설">création</span> de nouveaux hôtels dans le centre-ville est par exemple <span class="bk" data-t="g" data-h="수동태(création 여단)">interdite</span>. La Ville veut aussi <span class="bk" data-t="v" data-h="줄이다">réduire</span> le nombre d'appartements Airbnb pour <span class="bk" data-t="v" data-h="~을 피하다">éviter que</span> le centre <span class="bk" data-t="g" data-h="허사의 ne">ne</span> <span class="bk" data-t="v" data-h="~로 변하다">se transforme en</span> musée et que le prix des appartements, déjà <span class="bk" data-t="v" data-h="터무니없이 비싼">prohibitif</span>, <span class="bk" data-t="g" data-h="허사의 ne">ne</span> <span class="bk" data-t="v" data-h="폭등하다">grimpe</span> <span class="bk" data-t="g" data-h="한층 더(ne~plus 아님!)">plus encore</span>.<br>
+        Oui, mais ce tourisme <span class="bk" data-t="v" data-h="벌어다 주다">rapporte</span> beaucoup d'argent, cela <span class="bk" data-t="v" data-h="발생시키다(è)">génère</span> des milliers d'emplois, <span class="bk" data-t="v" data-h="반박할 것이다">objectera-t-on</span>. Hum... <span class="bk" data-t="g" data-h="~할지 확실치 않다">Pas sûr que</span> cela <span class="bk" data-t="v" data-h="이익이 되다">profite</span> vraiment aux Vénitiens eux-mêmes. Les magasins traditionnels <span class="bk" data-t="v" data-h="문을 닫다(자동사)">ferment</span> <span class="bk" data-t="v" data-h="번갈아가며">tour à tour</span> pour <span class="bk" data-t="v" data-h="~에게 자리를 내주다">laisser la place aux</span> boutiques de souvenirs <span class="bk" data-t="v" data-h="싸구려(↔haut de gamme)">bas de gamme</span>, made in China.
+      </p>
+      <div class="ko-text">마지막으로 관광용 숙소 공급을 제한하는 것이다. 2017년부터 도심 내 신규 호텔 신설이 금지되었다. 시는 또한 도심이 박물관으로 변하고, 이미 터무니없이 비싼 아파트 가격이 한층 더 폭등하는 것을 피하기 위해 에어비앤비 아파트 수를 줄이려 한다. 전통 상점들은 중국산 싸구려 기념품 가게에 자리를 내주고 차례차례 문을 닫고 있다.</div>
+    </article>
+  </section>
+
+  <!-- ================= 8과 ================= -->
+  <section id="ch8" class="chapter">
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">8과 — 1~3단락</span></div>
+      <p class="fr-text">
+        Avant la collection haute couture, la collection prêt-à-porter printemps-été 2019 <span class="bk" data-t="g" data-h="대명동사 수동(여단 일치)">s'est déroulée</span> dans la <span class="bk" data-t="v" data-h="열기/들뜬 분위기">fébrilité</span> habituelle. Les <span class="bk" data-t="v" data-h="패션쇼">défilés</span> <span class="bk" data-t="g" data-h="잇따르다(불일치!)">se sont succédé</span> <span class="bk" data-t="v" data-h="~의 속도로">au rythme de</span> deux ou trois par jour et il fallait courir d'un lieu à l'autre pour découvrir les <span class="bk" data-t="v" data-h="트렌드">tendances</span> de la mode ; mais <span class="bk" data-t="g" data-h="좋아하든 않든(접속법)">qu'on aime ou qu'on n'aime pas</span>, c'est toujours un spectacle <span class="bk" data-t="v" data-h="눈부신">éblouissant</span> qui <span class="bk" data-t="v" data-h="드러내다">révèle</span> le désir de plaire ou d'<span class="bk" data-t="v" data-h="놀라게 하다">étonner</span>.<br>
+        Le plaisir complet, on <span class="bk" data-t="g" data-h="COD 남단(불일치)">l'a eu</span> chez Chanel qui retrouvait le Grand Palais pour son défilé prêt-à-porter, dans un décor <span class="bk" data-t="v" data-h="숨이 멎을 듯한">à couper le souffle</span>. Sous la grande <span class="bk" data-t="v" data-h="대형 유리 지붕">verrière</span>, nous étions à la plage ! Une vraie plage avec <span class="bk" data-t="g" data-h="전형적 구성요소(소유)">ses</span> vagues qui roulaient sur une <span class="bk" data-t="v" data-h="고운 모래사장 띠">bande de sable fin</span>, ses <span class="bk" data-t="v" data-h="모래언덕">dunes</span>, ses <span class="bk" data-t="v" data-h="안전요원">maîtres-nageurs vigilants</span> et <span class="bk" data-t="g" data-h="일시적 요소(부정관사)">des</span> mannequins qui se déplaçaient <span class="bk" data-t="v" data-h="맨발로">pieds nus</span> sur le sable, ou qui <span class="bk" data-t="v" data-h="첨벙거리며 걷다">pataugeaient</span> parfois dans l'eau, leurs chaussures à la main ! Nous avons <span class="bk" data-t="v" data-h="~에 참석하다">assisté</span> ainsi à un défilé <span class="bk" data-t="v" data-h="뜻밖의">inattendu</span>, <span class="bk" data-t="v" data-h="놀라운">surprenant</span> qui <span class="bk" data-t="g" data-h="선행 COD 여단">m'a séduite</span>, qui <span class="bk" data-t="g" data-h="선행 COD 남복">nous a tous séduits</span>.<br>
+        C'est une symphonie <span class="bk" data-t="v" data-h="흑백과 다채로운 색채의">en noir et blanc et en couleurs</span> qui <span class="bk" data-t="g" data-h="수동태 복합과거(여단 일치)">nous a été offerte</span>.
+      </p>
+      <div class="ko-text">2019 봄-여름 기성복 컬렉션이 들뜬 열기 속에서 진행되었다. 패션쇼들이 하루에 두세 번꼴로 잇따랐고, 좋아하든 않든 언제나 눈부신 쇼이다. 완전한 즐거움은 숨이 멎을 듯한 무대 장치 속에서 그랑 팔레로 돌아온 샤넬에서 누렸다. 우리는 나를 매혹시켰고 우리 모두를 매혹시킨 뜻밖의 놀라운 패션쇼를 관람했다. 우리에게 선사된 것은 흑백과 다채로운 색채의 교향곡이었다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">8과 — 4단락</span></div>
+      <p class="fr-text">
+        Je n'ai jamais été une <span class="bk" data-t="v" data-h="열렬한 팬">fervente admiratrice</span> du fameux <span class="bk" data-t="v" data-h="여성용 투피스 정장">tailleur</span> Chanel. <span class="bk" data-t="g" data-h="=le tailleur">Il</span> est là, mais <span class="bk" data-t="v" data-h="수정되고 보완된">revu et corrigé</span> ; on est loin de la <span class="bk" data-t="v" data-h="재단">coupe</span> stricte, du tweed épais et si <span class="bk" data-t="v" data-h="그다지 맵시 나지 않는">peu seyant</span>. Le tailleur Chanel aujourd'hui est en tweed, mais un tweed rose, vert pastel, ou blanc <span class="bk" data-t="v" data-h="살짝">légèrement</span> <span class="bk" data-t="v" data-h="반짝이는">scintillant</span> ; il est aussi <span class="bk" data-t="v" data-h="가죽 소재의">en cuir</span> ; la veste est parfois largement <span class="bk" data-t="v" data-h="깊게 파인">échancrée</span>, parfois très <span class="bk" data-t="v" data-h="슬림핏의">près du corps</span> ; <span class="bk" data-t="g" data-h="=la veste">elle</span> <span class="bk" data-t="g" data-h="수동태(여단)">est portée</span> sur des jupes ultra <span class="bk" data-t="g" data-h="여복 일치">courtes</span>, <span class="bk" data-t="g" data-h="여복 일치">dansantes</span>, ou sur des pantalons <span class="bk" data-t="g" data-h="남복 일치">larges et longs</span> qui <span class="bk" data-t="v" data-h="발목을 스치다">frôlent la cheville</span> ; elle accompagne parfois des jupes <span class="bk" data-t="g" data-h="여복 일치">longues</span> bien <span class="bk" data-t="g" data-h="트임이 있는(여복)">fendues</span> <span class="bk" data-t="v" data-h="허벅지 위쪽까지">jusqu'en haut de la cuisse</span>, ou des <span class="bk" data-t="v" data-h="여러 폭 치마">jupes à pans</span> qui <span class="bk" data-t="v" data-h="작은 바람결에도 나부끼다">s'envolent au moindre souffle d'air</span>. Elle <span class="bk" data-t="v" data-h="~와 대조를 이루다">contraste avec</span> des <span class="bk" data-t="g" data-h="복수-s + 남복 일치">leggings noirs</span>. On a vu passer, trop rapidement <span class="bk" data-t="v" data-h="우리 취향에">à notre goût</span>, des <span class="bk" data-t="v" data-h="데님 점프슈트">combinaisons en jean</span>, des robes <span class="bk" data-t="v" data-h="튤/보일 소재">en tulle, en voile</span> transparent, des <span class="bk" data-t="v" data-h="실크/오간자 블라우스">chemisiers en soie ou en organza</span> qui laissent passer la lumière.
+      </p>
+      <div class="ko-text">나는 유명한 샤넬 투피스 정장의 열렬한 팬이었던 적이 없다. 그것은 수정·보완되었다. 엄격한 재단과 두껍고 맵시 나지 않는 트위드와는 거리가 멀다. 재킷은 때로는 깊게 파였고 때로는 슬림핏이며, 초미니 하늘거리는 치마나 넓고 긴 바지, 트임 긴 치마와 어우러지고 검은 레깅스와 대조를 이룬다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">8과 — 5~9단락</span></div>
+      <p class="fr-text">
+        <span class="bk" data-t="g" data-h="~에 대해 무슨 말을!(의문사+원형)">Que dire</span> des robes longues ! C'est un <span class="bk" data-t="v" data-h="황홀/매혹">enchantement</span> ! J'ai adoré ces robes <span class="bk" data-t="v" data-h="A이면서 동시에 B인">à la fois</span> classiques et <span class="bk" data-t="g" data-h="영어 차용 형용사(불변!)">glamour</span>.<br>
+        <span class="bk" data-t="g" data-h="어떤 ~들은(여복)">Certaines</span> <span class="bk" data-t="v" data-h="약간 ~한 분위기를 띠다">prennent un petit air</span> <span class="bk" data-t="v" data-h="단정한">sage</span> sous un léger <span class="bk" data-t="v" data-h="볼레로">boléro</span> <span class="bk" data-t="v" data-h="~로 수놓은">brodé de</span> <span class="bk" data-t="v" data-h="매혹적인">ravissantes</span> roses <span class="bk" data-t="v" data-h="연한">pâles</span>.<br>
+        <span class="bk" data-t="g" data-h="다른 ~들은">D'autres</span>, <span class="bk" data-t="v" data-h="새틴 소재">en satin</span>, suivent étroitement les <span class="bk" data-t="v" data-h="윤곽">contours</span> du corps et <span class="bk" data-t="g" data-h="=au corps">lui</span> donnent une ligne simple et <span class="bk" data-t="g" data-h="영어 차용 형용사(불변!)">sexy</span>.<br>
+        Beaucoup d'accessoires pour l'été. <span class="bk" data-t="g" data-h="de+복수형용사+복수명사">De nombreux</span> <span class="bk" data-t="v" data-h="팔찌">bracelets</span> aux <span class="bk" data-t="v" data-h="손목">poignets</span>, <span class="bk" data-t="g" data-h="de+복수형용사">de grands</span> <span class="bk" data-t="v" data-h="목걸이">colliers</span>, <span class="bk" data-t="v" data-h="두세 줄로 된">sur deux et trois rangs</span>, des sacs de formes très diverses, <span class="bk" data-t="g" data-h="어울리는(남복 일치)">assortis</span> à la couleur des vêtements, ou parfois du même tissu ; les <span class="bk" data-t="v" data-h="모자 디자이너">modistes</span> <span class="bk" data-t="g" data-h="불일치(COD 뒤)">ont prévu</span> un été chaud, puisqu'elles <span class="bk" data-t="g" data-h="불일치(COD 뒤)">ont créé</span> <span class="bk" data-t="g" data-h="de+복수형용사">de nombreuses</span> <span class="bk" data-t="v" data-h="밀짚모자">capelines de paille</span> et des <span class="bk" data-t="v" data-h="캡 모자">casquettes</span>.<br>
+        <span class="bk" data-t="g" data-h="명사문(부재):장갑 없음">Pas de gants</span> bien sûr, mais quelques <span class="bk" data-t="v" data-h="반장갑">mitaines</span> <span class="bk" data-t="v" data-h="검은 레이스">en dentelle noire</span>.
+      </p>
+      <div class="ko-text">긴 드레스에 대해서는 무슨 말을 하겠는가! 황홀경이다! 나는 클래식하면서도 고혹적인 이 드레스들에 열광했다. 어떤 것들은 장미가 수놓인 볼레로 아래 단정하고, 다른 것들은 새틴 소재로 단순하고 섹시하다. 모자 디자이너들은 더운 여름을 예상해 수많은 밀짚모자와 캡 모자를 만들었다.</div>
+    </article>
+
+    <article class="para-card">
+      <div class="para-head"><span class="para-num">8과 — 10~11단락</span></div>
+      <p class="fr-text">
+        Les dessins <span class="bk" data-t="g" data-h="수작업의(남복 일치)">faits à la main</span> sur les tissus et les broderies apportent à cette collection quelque chose de précieux. <span class="bk" data-t="v" data-h="살짝 아쉬움이 듭니다(완곡 미래)">J'aurai une petite réserve</span> : le nom de Chanel qui <span class="bk" data-t="v" data-h="대문짝만하게 보이다">s'affiche en grand</span> sur <span class="bk" data-t="v" data-h="수많은 ~">une quantité de</span> vêtements, de <span class="bk" data-t="v" data-h="벨트">ceintures</span>, de sacs, etc.<br>
+        Mais le retour sur le sable de tous les mannequins qui <span class="bk" data-t="v" data-h="몰려들다">se pressaient</span> dans un <span class="bk" data-t="v" data-h="무질서">désordre</span> joyeux, jeune, coloré et <span class="bk" data-t="v" data-h="세련된">sophistiqué</span> <span class="bk" data-t="g" data-h="불일치!(m'=COI)">m'a rendu</span> mon plaisir. Nous étions tous <span class="bk" data-t="v" data-h="매력에 빠진">sous le charme</span> : <span class="bk" data-t="g" data-h="A뿐만 아니라 B도">aussi bien</span> les vedettes du grand écran, du petit écran, du sport et de la politique <span class="bk" data-t="g" data-h="aussi bien... que">que</span> les critiques de Paris et d'ailleurs. Tout le monde a applaudi. <span class="bk" data-t="g" data-h="à+le 축약">Bravo au</span> créateur, mais <span class="bk" data-t="g" data-h="à+les 축약">bravo aux</span> <span class="bk" data-t="v" data-h="아틀리에 재봉사">petites mains</span>, à <span class="bk" data-t="g" data-h="지시대명사(petites mains)">celles</span> qui <span class="bk" data-t="g" data-h="coudre 현재 3인칭 복수">cousent</span>, qui <span class="bk" data-t="v" data-h="이어 붙이다">assemblent</span>, aux <span class="bk" data-t="v" data-h="자수 장인">brodeurs</span>, aux <span class="bk" data-t="v" data-h="수제화 장인">bottiers</span>, aux <span class="bk" data-t="v" data-h="모자 디자이너">modistes</span>, à tous les artisans qui <span class="bk" data-t="v" data-h="~에 기여하다">contribuent à</span> faire de cette présentation un spectacle <span class="bk" data-t="v" data-h="환상적인">féerique</span>.
+      </p>
+      <div class="ko-text">원단 위에 손으로 그린 그림들과 자수들은 귀중한 무언가를 더해 준다. 살짝 아쉬운 점이 있다면 샤넬 이름이 대문짝만하게 새겨져 있다는 것이다. 하지만 모든 모델들의 모래사장 귀환이 내 즐거움을 되돌려 주었다. 우리는 모두 매력에 빠졌다. 디자이너와 재봉사들, 자수 장인들, 수제화 장인들, 모자 디자이너들, 그리고 이 발표회를 환상적 쇼로 만드는 데 기여한 모든 장인들에게 브라보를 보낸다.</div>
+    </article>
+  </section>
+</main>
+
+<script>
+  // 모든 .bk 요소를 .bk-wrap + 힌트 태그로 감싸고 초기 숨김 상태로 설정
+  document.querySelectorAll('.bk').forEach(el => {
+    el.classList.add('hidden');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.title = '클릭하여 정답 확인/숨기기';
+    const hint = el.getAttribute('data-h');
+    if (hint) {
+      const wrap = document.createElement('span');
+      wrap.className = 'bk-wrap';
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+      const hSpan = document.createElement('span');
+      hSpan.className = 'bk-hint';
+      hSpan.textContent = hint;
+      wrap.appendChild(hSpan);
+    }
+    const toggle = () => {
+      el.classList.toggle('hidden');
+      el.classList.toggle('shown');
+      updateStat();
+    };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  function activeBlanks() {
+    return document.querySelectorAll('.chapter.active .bk');
+  }
+
+  function updateStat() {
+    const all = activeBlanks();
+    const shown = Array.from(all).filter(b => b.classList.contains('shown')).length;
+    document.getElementById('stat-pill').textContent = `정답 확인: ${shown} / ${all.length}`;
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    updateStat();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setMode(mode) {
+    activeBlanks().forEach(b => {
+      const t = b.getAttribute('data-t');
+      let shouldHide = false;
+      if (mode === 'all-hide') shouldHide = true;
+      else if (mode === 'v-hide') shouldHide = (t === 'v');
+      else if (mode === 'g-hide') shouldHide = (t === 'g');
+      else if (mode === 'all-show') shouldHide = false;
+      b.classList.toggle('hidden', shouldHide);
+      b.classList.toggle('shown', !shouldHide);
+    });
+    updateStat();
+  }
+
+  function toggleHints() {
+    document.body.classList.toggle('hide-hints');
+    const btn = document.getElementById('btn-hint');
+    const off = document.body.classList.contains('hide-hints');
+    btn.classList.toggle('on', !off);
+    btn.textContent = off ? '힌트 숨김 (하드코어)' : '힌트 표시 중';
+  }
+
+  function toggleKo() {
+    document.body.classList.toggle('hide-ko');
+    const btn = document.getElementById('btn-ko');
+    const off = document.body.classList.contains('hide-ko');
+    btn.classList.toggle('on', !off);
+    btn.textContent = off ? '번역 숨김' : '번역 표시 중';
+  }
+
+  updateStat();
+</script>
+</body>
+</html>
