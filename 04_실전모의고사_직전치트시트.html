@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04. 실전 모의고사 (2회분) &amp; 시험 직전 1장 치트시트</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-soft: #eff6ff; --rose: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.68;
+  }
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-dark { background: #1e293b; color: #fff; border-color: #1e293b; }
+  .container { max-width: 1040px; margin: 24px auto 60px; padding: 0 20px; }
+  .header-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 26px; margin-bottom: 18px;
+  }
+  .header-box h1 { margin: 0 0 6px; font-size: 23px; }
+  .header-box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .tab-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .exam-sec {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 16px;
+  }
+  .exam-sec h2 {
+    margin: 0 0 12px; font-size: 17px; padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9; color: #0f172a;
+  }
+  .q-line { margin: 10px 0; font-size: 15px; }
+  .fr { font-family: Georgia, serif; font-size: 15.5px; }
+  .blank { display: inline-block; min-width: 95px; border-bottom: 2px solid #94a3b8; text-align: center; color: #2563eb; font-weight: 700; padding: 0 4px; }
+  .hint { font-size: 12.5px; background: #e0f2fe; color: #0369a1; padding: 1px 7px; border-radius: 5px; font-weight: 700; font-family: 'Pretendard', sans-serif; }
+  .btn-ans {
+    margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;
+    padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .ans-box {
+    display: none; margin-top: 10px; padding: 12px 16px; border-radius: 9px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 13.8px; color: #065f46;
+  }
+  .ans-box.show { display: block; }
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .cheat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .cheat-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #1e3a8a; border-bottom: 2px solid #eff6ff; padding-bottom: 6px; }
+  .cheat-card ul { margin: 0; padding-left: 18px; font-size: 13.8px; }
+  .cheat-card li { margin-bottom: 5px; }
+  .red { color: #be123c; font-weight: 700; }
+  .blue { color: #1d4ed8; font-weight: 700; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+    .topnav, .tabs, .btn-ans { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+    .ans-box { display: block !important; }
+    .exam-sec, .cheat-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-links">
+    <a href="00_4일_공부계획_가이드.html">00. 4일 공부계획</a>
+    <a href="01_본문_완전정복_노트.html">01. 본문 완전정복</a>
+    <a href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴</a>
+    <a href="03_유형5_어휘_파생어_빈칸워크북.html">03. 유형 5 어휘·빈칸</a>
+    <a href="04_실전모의고사_직전치트시트.html" class="active">04. 실전 모의고사·치트시트</a>
+    <a href="05_본문_전부빈칸_암기테스트.html">05. 본문 전부 빈칸</a>
+  </div>
+  <div class="controls">
+    <button class="btn btn-primary" id="btn-all" onclick="toggleAll()">정답 모두 보기</button>
+    <button class="btn btn-dark" onclick="window.print()">인쇄 / PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="header-box">
+    <h1>04. 실전 모의고사 (2회분) &amp; 시험 직전 1장 치트시트 (DAY 4)</h1>
+    <p>실제 시험의 5개 유형을 본문 원문 그대로 구성했습니다. 1회 풀이 → 취약 유형 복습 → 2회 풀이 → 직전 치트시트 순으로 마무리하세요.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showPanel('m1', this)">실전 모의고사 1회</button>
+    <button class="tab-btn" onclick="showPanel('m2', this)">실전 모의고사 2회</button>
+    <button class="tab-btn" onclick="showPanel('cs', this)">★ 시험 직전 1장 치트시트</button>
+  </div>
+
+  <!-- ================= 모의고사 1회 ================= -->
+  <section id="m1" class="panel active">
+    <div class="exam-sec">
+      <h2>[1회 — 유형 1] 간접화법 동사 시제 변환</h2>
+      <div class="q-line fr">1. « Les très gros bateaux ne <strong>pourront</strong> plus traverser Venise et <strong>devront</strong> accoster à leur nouveau terminal. »<br>→ La municipalité a décidé que les très gros bateaux ne <span class="blank"></span> plus traverser Venise et <span class="blank"></span> accoster à leur nouveau terminal.</div>
+      <div class="q-line fr">2. « La construction de nouveaux hôtels <strong>est</strong> interdite et les locations <strong>feront</strong> l'objet d'un contrôle plus strict. »<br>→ Le maire a annoncé que la construction de nouveaux hôtels <span class="blank"></span> interdite et que les locations <span class="blank"></span> l'objet d'un contrôle plus strict.</div>
+      <div class="q-line fr">3. Elle a annoncé : « Je <strong>viendrai</strong> demain. » → Elle a annoncé <span class="blank"></span> le lendemain.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 1 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>pourraient / devraient</strong> (단순미래 → 조건법 현재)<br>
+        2. <strong>était / feraient</strong> (현재 → 반과거, 단순미래 → 조건법 현재)<br>
+        3. <strong>qu'elle viendrait</strong> (인칭·축약·조건법 현재)
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[1회 — 유형 2] 주어진 과거분사 · 형용사 성수 일치</h2>
+      <div class="q-line fr">1. La collection prêt-à-porter s'est <span class="blank">(déroulé)</span> dans la fébrilité habituelle.</div>
+      <div class="q-line fr">2. Les défilés se sont <span class="blank">(succédé)</span> au rythme de deux ou trois par jour.</div>
+      <div class="q-line fr">3. Un défilé inattendu qui m'a <span class="blank">(séduit)</span> [화자: 여성], qui nous a tous <span class="blank">(séduit)</span>.</div>
+      <div class="q-line fr">4. C'est une symphonie en noir et blanc qui nous a été <span class="blank">(offert)</span>.</div>
+      <div class="q-line fr">5. J'ai adoré ces robes à la fois <span class="blank">(classique)</span> et <span class="blank">(glamour)</span>.</div>
+      <div class="q-line fr">6. Le retour sur le sable de tous les mannequins m'a <span class="blank">(rendu)</span> mon plaisir.</div>
+      <div class="q-line fr">7. Les Vénitiens refusent de voir leur cité <span class="blank">(transformé)</span> en parc d'attractions.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 2 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>déroulée</strong> (수동 대명동사, la collection 여단)<br>
+        2. <strong>succédé</strong> (불일치! <code>succéder à</code> → COI)<br>
+        3. <strong>séduite / séduits</strong> (선행 COD <code>m'</code> 여단, <code>nous</code> 남복)<br>
+        4. <strong>offerte</strong> (복합과거 수동태, une symphonie 여단)<br>
+        5. <strong>classiques / glamour</strong> (영어 차용 형용사 불변!)<br>
+        6. <strong>rendu</strong> (불일치! <code>m'</code>은 COI, COD <code>mon plaisir</code>는 뒤)<br>
+        7. <strong>transformée</strong> (5형식 수동, leur cité 여단)
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[1회 — 유형 3] 허사의 ne / 부정의 ne 구분 및 해석</h2>
+      <div class="q-line fr">1. Les femmes vivaient davantage à l'extérieur, dans l'espace public, qu'elles <strong>ne</strong> le feront cinquante ans plus tard.</div>
+      <div class="q-line fr">2. La Ville veut réduire le nombre d'appartements Airbnb pour éviter que le prix des appartements, déjà prohibitif, <strong>ne</strong> grimpe plus encore.</div>
+      <div class="q-line fr">3. Depuis dix jours, il <strong>n'</strong>a cessé de pleuvoir.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 3 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>허사의 ne</strong> (비교급 <code>davantage... que</code>) — 해석: 50년 뒤에 그렇게 할 것보다 훨씬 더 많이.<br>
+        2. <strong>허사의 ne</strong> (<code>éviter que</code> + 접속법, <code>plus encore</code> = 한층 더) — 해석: 이미 터무니없이 비싼 아파트 가격이 한층 더 치솟는 것을 피하기 위해.<br>
+        3. <strong>부정의 ne</strong> (문어체 <code>ne cesser de + inf</code>, pas 생략) — 해석: 10일간 계속 비가 왔다(멈추지 않았다).
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[1회 — 유형 4] 어휘적 대용 · 문법적 대용 전환</h2>
+      <div class="q-line fr">1. <em>Voici un excellent livre...</em> — 6과 본문에서 이 <strong>livre</strong>를 가리키는 <strong>어휘적 대용어 3가지</strong>를 쓰시오: <span class="blank"></span> / <span class="blank"></span> / <span class="blank"></span></div>
+      <div class="q-line fr">2. <em>Elles doivent donc remplir leur rôle naturel : <u>celui</u> d'épouse et de mère.</em> — 밑줄 친 <code>celui</code>의 선행사와 대용 유형은? <span class="blank"></span></div>
+      <div class="q-line fr">3. <em>D. Godineau cherche à définir la place des femmes <u>en politique</u> et leurs relations <u>dans ce domaine</u>.</em> — <code>dans ce domaine</code>의 대용 유형은? <span class="blank"></span></div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 4 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>ce travail / cette recherche / cet ouvrage</strong><br>
+        2. 선행사: <strong>rôle (leur rôle naturel)</strong> / <strong>문법적 대용</strong> (지시대명사)<br>
+        3. <strong>어휘적 대용</strong> (상위어 치환)
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[1회 — 유형 5] 본문 빈칸 완성하기</h2>
+      <div class="q-line fr">1. L'auteure <span class="blank"></span> <span class="hint">동의어: aborde le sujet lui-même (5단어)</span>.</div>
+      <div class="q-line fr">2. Cet ouvrage n'est jamais <span class="blank"></span> <span class="hint">동의어: prétentieux</span> ou <span class="blank"></span> <span class="hint">동의어: lourd</span>.</div>
+      <div class="q-line fr">3. Cela a été une <span class="blank"></span> <span class="hint">찬물을 끼얹은 듯한 큰 실망 (2단어)</span> malgré le temps <span class="blank"></span> <span class="hint">파생어: soleil</span>.</div>
+      <div class="q-line fr">4. Bravo aussi aux <span class="blank"></span> <span class="hint">아틀리에 재봉사</span>, à celles qui <span class="blank"></span> <span class="hint">동사: coudre 현재</span>, aux <span class="blank"></span> <span class="hint">모자 디자이너</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 5 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>entre dans le vif du sujet</strong><br>
+        2. <strong>pédant / pesant</strong><br>
+        3. <strong>douche froide / ensoleillé</strong><br>
+        4. <strong>petites mains / cousent / modistes</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 모의고사 2회 ================= -->
+  <section id="m2" class="panel">
+    <div class="exam-sec">
+      <h2>[2회 — 유형 1] 간접화법 동사 시제 변환</h2>
+      <div class="q-line fr">1. Ils ont dit : « Nous <strong>devenons</strong> médecins. » → Ils ont dit qu'ils <span class="blank"></span> médecins.</div>
+      <div class="q-line fr">2. Ma sœur a dit : « J'<strong>irai</strong> en France. » → Ma sœur a dit qu'elle <span class="blank"></span> en France.</div>
+      <div class="q-line fr">3. « Il <strong>faut</strong> rendre Venise aux Vénitiens. » → Le maire a annoncé qu'il <span class="blank"></span> rendre Venise aux Vénitiens.</div>
+      <div class="q-line fr">4. Ils ont affirmé : « Nous <strong>ferons</strong> nos devoirs plus tard. » → Ils ont affirmé <span class="blank"></span> leurs devoirs plus tard.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 1 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>devenaient</strong> (현재 → 반과거)<br>
+        2. <strong>irait</strong> (단순미래 → 조건법 현재)<br>
+        3. <strong>fallait</strong> (현재 → 반과거)<br>
+        4. <strong>qu'ils feraient</strong> (단순미래 → 조건법 현재)
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[2회 — 유형 2] 주어진 과거분사 · 형용사 성수 일치</h2>
+      <div class="q-line fr">1. Définir <span class="blank">(quel)</span> était la place des femmes et <span class="blank">(quel)</span> étaient leurs relations.</div>
+      <div class="q-line fr">2. Comment est <span class="blank">(né)</span> en mai 1793 la Société des Citoyennes Républicaines Révolutionnaires.</div>
+      <div class="q-line fr">3. Il est même question de rendre <span class="blank">(payant)</span> les places ou les ponts les plus <span class="blank">(visité)</span>.</div>
+      <div class="q-line fr">4. La création de nouveaux hôtels dans le centre-ville est <span class="blank">(interdit)</span>.</div>
+      <div class="q-line fr">5. Les défilés, les autres filles en ont <span class="blank">(fait)</span> plusieurs.</div>
+      <div class="q-line fr">6. Nous nous sommes à peine <span class="blank">(parlé)</span> et à peine <span class="blank">(regardé)</span>. [nous = 여자 모델들]</div>
+      <div class="q-line fr">7. Elle est portée sur des jupes ultra <span class="blank">(court)</span>, <span class="blank">(dansant)</span> ; des sacs <span class="blank">(assorti)</span> ; les modistes ont <span class="blank">(prévu)</span> un été chaud.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 2 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>quelle / quelles</strong><br>
+        2. <strong>née</strong> (la Société 여단)<br>
+        3. <strong>payants / visités</strong> (les places[여복] ou les ponts[남복] → 남성복수)<br>
+        4. <strong>interdite</strong> (la création 여단)<br>
+        5. <strong>fait</strong> (불일치! 중성대명사 <code>en</code>)<br>
+        6. <strong>parlé (불일치, parler à) / regardées (일치, COD 여복)</strong><br>
+        7. <strong>courtes, dansantes / assortis / prévu (불일치, COD 후치)</strong>
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[2회 — 유형 3] 허사의 ne / 부정의 ne 구분 및 해석</h2>
+      <div class="q-line fr">1. Partons vite avant qu'il <strong>n'</strong>y ait des bagarres.</div>
+      <div class="q-line fr">2. Les paquebots de croisière qui <strong>ne</strong> se soucient <strong>guère</strong> des vagues.</div>
+      <div class="q-line fr">3. On <strong>ne</strong> sait exactement comment cela s'est passé.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 3 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>허사의 ne</strong> (<code>avant que + 접속법</code>) — 해석: 싸움이 일어나기 전에 빨리 떠나자.<br>
+        2. <strong>부정의 ne</strong> (<code>ne~guère</code>) — 해석: 파도에 전혀 신경 쓰지 않는 크루즈 유람선.<br>
+        3. <strong>부정의 ne</strong> (<code>savoir</code> 문어체 pas 생략) — 해석: 그것이 어떻게 일어났는지 정확히 알지 못한다.
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[2회 — 유형 4] 어휘적 대용 · 문법적 대용 전환</h2>
+      <div class="q-line fr">1. <em>Venise, 50 000 habitants (il y <u>en</u> avait le triple).</em> — <code>en</code>의 선행사와 대용 유형은? <span class="blank"></span></div>
+      <div class="q-line fr">2. <em>L'afflux des paquebots de croisière, <u>véritables immeubles flottants</u>.</em> — 밑줄 표현의 대용 유형은? <span class="blank"></span></div>
+      <div class="q-line fr">3. <em>Les prix de l'essence ont augmenté. Les automobilistes protestent contre cette <span class="blank"></span>.</em> (앞 문장 요약어)</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 4 정답·해설</button>
+      <div class="ans-box">
+        1. 선행사: <strong>d'habitants</strong> / <strong>문법적 대용</strong> (중성대명사)<br>
+        2. <strong>어휘적 대용</strong> (해당 명사를 특징짓는 명사구/별칭)<br>
+        3. <strong>hausse</strong> (어휘적 대용 — 요약어)
+      </div>
+    </div>
+
+    <div class="exam-sec">
+      <h2>[2회 — 유형 5] 본문 빈칸 완성하기</h2>
+      <div class="q-line fr">1. Elle <span class="blank"></span> <span class="hint">동의어: met l'accent sur</span> le fait qu'à cette époque... / Elle <span class="blank"></span> <span class="hint">동의어: raconte un événement passé</span> les relations que cette Société <span class="blank"></span> <span class="hint">동의어: maintient</span>.</div>
+      <div class="q-line fr">2. Les Vénitiens <span class="blank"></span> <span class="hint">아무리 항의해 봤자 소용없다 (3단어)</span> depuis des années.</div>
+      <div class="q-line fr">3. Par quelque guide qui <span class="blank"></span> <span class="hint">동의어: marche vite, galope</span> en tête du groupe... souvenirs <span class="blank"></span> <span class="hint">동의어: bas de gamme</span>.</div>
+      <div class="q-line fr">4. Du tweed épais et si peu <span class="blank"></span> <span class="hint">동의어: qui va bien</span>. ... une ligne simple et <span class="blank"></span> <span class="hint">영어 차용 형용사</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">유형 5 정답·해설</button>
+      <div class="ans-box">
+        1. <strong>souligne / retrace / entretient</strong><br>
+        2. <strong>ont beau protester</strong><br>
+        3. <strong>cavale / de pacotille</strong><br>
+        4. <strong>seyant / sexy</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 직전 1장 치트시트 ================= -->
+  <section id="cs" class="panel">
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>1. 간접화법 불규칙 어간 (조건법 현재)</h3>
+        <ul>
+          <li><span class="blue">현재→반과거</span>: <code>nous</code> 현재에서 <code>-ons</code> 제거 + <code>ais/ais/ait/ions/iez/aient</code> (<code>être → ét-</code>)</li>
+          <li><span class="blue">미래→조건법</span>: 미래 어간 + 반과거 어미</li>
+          <li><code>pouvoir → <span class="red">pourraient</span></code> / <code>devoir → <span class="red">devraient</span></code></li>
+          <li><code>faire → <span class="red">feraient</span></code> / <code>falloir → <span class="red">fallait</span></code></li>
+          <li><code>venir → viendr-</code> / <code>devenir → deviendr-</code> / <code>aller → ir-</code></li>
+          <li><code>être → ser-</code> / <code>avoir → aur-</code> / <code>savoir → saur-</code> / <code>vouloir → voudr-</code></li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>2. 성수일치 함정 TOP 10 (불일치 주의!)</h3>
+        <ul>
+          <li><span class="red">✘ 불일치</span> <code>Les défilés se sont <strong>succédé</strong></code> (succéder à = COI)</li>
+          <li><span class="red">✘ 불일치</span> <code>Nous nous sommes à peine <strong>parlé</strong></code> (parler à = COI)</li>
+          <li><span class="red">✘ 불일치</span> <code>... m'a <strong>rendu</strong> mon plaisir</code> (m' = COI, COD 뒤)</li>
+          <li><span class="red">✘ 불일치</span> <code>en ont <strong>fait</strong></code> (중성대명사 en) / <code>Qu'est-ce que j'ai <strong>mangé</strong></code></li>
+          <li><span class="red">✘ 불일치</span> <code>elles ont <strong>prévu</strong> / ont <strong>créé</strong></code> (COD 뒤)</li>
+          <li><span class="red">✘ 불변</span> 영어 차용 형용사: <code>robes <strong>glamour</strong></code>, <code>ligne <strong>sexy</strong></code>, <code>profs <strong>cool</strong></code></li>
+          <li><span class="blue">✔ 일치</span> <code>a été <strong>offerte</strong></code> (symphonie), <code>voir leur cité <strong>transformée</strong></code></li>
+          <li><span class="blue">✔ 일치</span> <code>rendre <strong>payants</strong> les places ou les ponts les plus <strong>visités</strong></code></li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>3. 허사의 ne 본문 2대 핵심 문장</h3>
+        <ul>
+          <li><strong>6과 2단락 (비교급 우등)</strong>:<br><code>davantage ... qu'elles <strong>ne</strong> le feront</code><br>→ 50년 뒤에 <strong>그렇게 할 것보다</strong> 훨씬 더 많이</li>
+          <li><strong>7과 11단락 (éviter que + 접속법)</strong>:<br><code>éviter que le centre <strong>ne</strong> se transforme ... et que le prix ... <strong>ne</strong> grimpe <strong>plus encore</strong></code><br>→ 도심이 변하고 가격이 <strong>한층 더 치솟는 것을</strong> 피하기 위해</li>
+          <li><strong>비교 (부정의 ne)</strong>: <code>ne cesser de</code>(계속 ~하다), <code>ne savoir</code>(모르다), <code>ne~guère</code>(전혀 ~않다)</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>4. 어휘적 대용 &amp; 스펠링·악상 주의</h3>
+        <ul>
+          <li><strong>6과 책 4종</strong>: <code>livre = travail = recherche = ouvrage</code></li>
+          <li><strong>6과 저자/분야</strong>: <code>D. Godineau = l'auteure(어휘) = elle(문법)</code> / <code>en politique = dans ce domaine</code></li>
+          <li><strong>7과 유람선</strong>: <code>paquebots = véritables immeubles flottants</code></li>
+          <li><strong>스펠링 주의</strong>: <code>grec → <span class="red">grecque</span></code>, <code>sec → <span class="red">sèche</span></code>, <code>coudre → <span class="red">cousent</span></code></li>
+          <li><strong>공통어근 4종</strong>: <code>côte(accoster)</code>, <code>fête(festin)</code>, <code>bête(bestial)</code>, <code>hôpital(hospitaliser)</code></li>
+          <li><strong>악상 주의</strong>: <code>fébrilité, déception, dégradation, réédité, soulève, génère, féerique, échancrée, créé</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleAns(btn) {
+    const box = btn.nextElementSibling;
+    const isShown = box.classList.toggle('show');
+    btn.textContent = isShown ? btn.textContent.replace('보기', '숨기기') : btn.textContent.replace('숨기기', '보기');
+  }
+  let allShown = false;
+  function toggleAll() {
+    allShown = !allShown;
+    document.querySelectorAll('.ans-box').forEach(b => b.classList.toggle('show', allShown));
+    document.getElementById('btn-all').textContent = allShown ? '정답 모두 숨기기' : '정답 모두 보기';
+  }
+</script>
+</body>
+</html>
