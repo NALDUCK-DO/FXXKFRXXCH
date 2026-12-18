@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01. 6·7·8과 본문 완전 정복 노트</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-dark { background: #1e293b; color: #fff; border-color: #1e293b; }
+  .btn-dark:hover { background: #334155; }
+  .container { max-width: 1040px; margin: 24px auto 60px; padding: 0 20px; }
+  .header-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 26px; margin-bottom: 18px;
+  }
+  .header-box h1 { margin: 0 0 6px; font-size: 23px; }
+  .header-box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  }
+  .t1 { background: #dbeafe; color: #1d4ed8; }
+  .t2 { background: #fae8ff; color: #86198f; }
+  .t3 { background: #fee2e2; color: #be123c; }
+  .t4 { background: #fef3c7; color: #b45309; }
+  .t5 { background: #d1fae5; color: #047857; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+  .chap-banner {
+    background: linear-gradient(135deg, #0f172a, #1e40af); color: #fff;
+    padding: 18px 24px; border-radius: 14px; margin-bottom: 16px;
+  }
+  .chap-banner h2 { margin: 0 0 4px; font-size: 20px; }
+  .chap-banner p { margin: 0; font-size: 13.5px; opacity: 0.88; }
+  .para-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .para-num {
+    display: inline-block; font-size: 12px; font-weight: 800; color: var(--primary);
+    background: var(--primary-soft); padding: 2px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .fr-text {
+    font-size: 16px; color: #0f172a; margin: 0 0 12px; line-height: 1.85;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .hl1 { background: #dbeafe; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .hl2 { background: #fae8ff; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .hl3 { background: #fee2e2; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .hl5 { background: #d1fae5; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .ko-text {
+    background: #f8fafc; border-left: 3px solid #94a3b8; padding: 10px 14px;
+    border-radius: 0 8px 8px 0; font-size: 14.5px; color: #334155; margin-bottom: 12px;
+  }
+  body.hide-ko .ko-text { display: none; }
+  .notes { list-style: none; padding: 0; margin: 0; font-size: 13.8px; }
+  .notes li { padding: 4px 0; display: flex; gap: 8px; align-items: baseline; }
+  .notes .tag { flex-shrink: 0; }
+  body.hide-notes .notes { display: none; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+    .topnav, .tabs { display: none !important; }
+    .chapter { display: block !important; page-break-after: always; }
+    .para-card { break-inside: avoid; }
+    body.hide-ko .ko-text, body.hide-notes .notes { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-links">
+    <a href="00_4일_공부계획_가이드.html">00. 4일 공부계획</a>
+    <a href="01_본문_완전정복_노트.html" class="active">01. 본문 완전정복</a>
+    <a href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴</a>
+    <a href="03_유형5_어휘_파생어_빈칸워크북.html">03. 유형 5 어휘·빈칸</a>
+    <a href="04_실전모의고사_직전치트시트.html">04. 실전 모의고사·치트시트</a>
+  </div>
+  <div class="controls">
+    <button class="btn" id="btn-ko" onclick="toggleKo()">번역 숨기기</button>
+    <button class="btn" id="btn-notes" onclick="toggleNotes()">출제포인트 숨기기</button>
+    <button class="btn btn-dark" onclick="window.print()">인쇄 / PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="header-box">
+    <h1>01. 6·7·8과 본문 완전 정복 노트 (DAY 1)</h1>
+    <p>모든 시험 문제는 본문에서 그대로 출제됩니다. 형광펜 색상으로 5개 유형의 출제 포인트를 한눈에 확인하세요.</p>
+    <div class="legend">
+      <span class="tag t1">유형 1: 간접화법 시제변환</span>
+      <span class="tag t2">유형 2: 과거분사·형용사 성수일치</span>
+      <span class="tag t3">유형 3: 허사/부정 ne</span>
+      <span class="tag t4">유형 4: 어휘적/문법적 대용</span>
+      <span class="tag t5">유형 5: 핵심 어휘·동의어·빈칸</span>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch6', this)">6과: Citoyennes Républicaines Révolutionnaires</button>
+    <button class="tab-btn" onclick="showTab('ch7', this)">7과: Au secours, Venise coule !</button>
+    <button class="tab-btn" onclick="showTab('ch8', this)">8과: Chanel (Défilé 2019)</button>
+  </div>
+
+  <!-- ================= 6과 ================= -->
+  <section id="ch6" class="chapter active">
+    <div class="chap-banner">
+      <h2>6과. Citoyennes Républicaines Révolutionnaires (D. Godineau)</h2>
+      <p>핵심 출제 유형: 유형 4(어휘적·문법적 대용 집중), 유형 3(비교급 허사 ne), 유형 2(수동태·형용사 성수일치), 유형 5(서평 어휘·파생어)</p>
+    </div>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 1단락</span>
+      <p class="fr-text">
+        Voici un excellent <span class="hl4">livre</span> qui <span class="hl5">demanderait à être</span> <span class="hl2">réédité</span>. Dans <span class="hl4">ce travail</span>, D. Godineau <span class="hl5">cherche à</span> définir, <span class="hl5">à partir des archives</span> de la police, <span class="hl2">quelle</span> était à cette époque la place <span class="hl4">des femmes</span> <span class="hl4">en politique</span> et <span class="hl2">quelles</span> étaient <span class="hl4">leurs</span> relations avec les hommes <span class="hl4">dans ce domaine</span>.
+      </p>
+      <div class="ko-text">
+        여기에 재출간될 만한 훌륭한 책이 한 권 있다. 이 저작에서 D. 고디노는 경찰 고문서 기록을 바탕으로, 그 시대에 정치 영역에서 여성의 위치가 어떠했는지 그리고 이 분야에서 남성들과의 관계가 어떠했는지를 규명하고자 한다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t4">유형 4</span> <strong>어휘적 대용</strong>: <code>un excellent livre</code> → <code>ce travail</code> / <code>en politique</code> → <code>dans ce domaine</code> | <strong>문법적 대용</strong>: <code>des femmes</code> → <code>leurs</code> (소유형용사)</li>
+        <li><span class="tag t2">유형 2</span> <code>être réédité</code>(남성단수 livre에 일치) / <code>quelle</code>(la place 여성단수) / <code>quelles</code>(leurs relations 여성복수)</li>
+        <li><span class="tag t5">유형 5</span> 사물주어 <code>demander à + être pp.</code>(~될 필요가 있다), <code>chercher à + inf</code>(~하려고 애쓰다), <code>à partir de</code>(~로부터), <code>réédité</code>(재출판되다)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 2단락</span>
+      <p class="fr-text">
+        Dans une première partie, <span class="hl4">elle</span> nous <span class="hl5">dépeint</span> la vie quotidienne des femmes du petit peuple parisien pendant la période révolutionnaire. Elle <span class="hl5">souligne</span> le fait qu'à cette époque, les femmes, dont beaucoup travaillaient, vivaient <span class="hl3">davantage</span> à l'extérieur, dans l'espace <span class="hl2">public</span>, <span class="hl3">qu'elles ne le feront</span> cinquante ans plus tard. Napoléon et le Code de la famille <span class="hl2">seront passés</span> par là !
+      </p>
+      <div class="ko-text">
+        첫 번째 부분에서 그녀는 혁명기 동안 파리 하층민 여성들의 일상생활을 생생하게 묘사한다. 그녀는 그 당시에 여성들—그중 상당수가 일을 했는데—이 50년 뒤에 그렇게 할 것보다 훨씬 더 많이 외부의 공공 공간에서 생활했다는 사실을 강조한다. 나폴레옹과 가족법이 그 사이를 지나갔을 것이기 때문이다!
+      </div>
+      <ul class="notes">
+        <li><span class="tag t3">유형 3</span> <strong>★핵심 허사의 ne</strong>: <code>davantage ... qu'elles <strong>ne</strong> le feront</code> — 비교급 우등 표현 뒤의 허사 <code>ne</code>로, <strong>부정의 뜻이 전혀 없음</strong> ("50년 후에 그렇게 할 것보다 더 많이").</li>
+        <li><span class="tag t4">유형 4</span> <code>elle</code> = D. Godineau (문법적 대용) / 대동사 <code>le faire</code> = travailler, vivre à l'extérieur, dans l'espace public</li>
+        <li><span class="tag t2">유형 2</span> <code>seront passés</code>(전미래, 주어 Napoléon et le Code de la famille 남성복수 일치) / <code>espace public</code> (남성형 <code>public</code> ↔ 여성형 <code>publique</code>)</li>
+        <li><span class="tag t5">유형 5</span> <code>dépeindre</code>(생생하게 묘사하다), <code>souligner</code>(= <code>mettre l'accent sur, insister sur</code> 강조하다), <code>le fait que</code>(동격 접속사)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 3단락</span>
+      <p class="fr-text">
+        <span class="hl4">L'auteure</span> <span class="hl5">entre ensuite dans le vif du sujet</span> : <span class="hl4">elle</span> démontre très bien que, dès le début de la Révolution, les femmes sont <span class="hl2">présentes</span>. Par exemple, lors des journées des 5 et 6 octobre 1789, quand <span class="hl4">elles</span> vont à Versailles pour demander du pain au Roi et <span class="hl4">le</span> ramener à Paris, elles sont <span class="hl5">en tête du cortège</span>.
+      </p>
+      <div class="ko-text">
+        이어서 저자는 주제의 핵심으로 들어간다. 그녀는 혁명 초기부터 여성들이 현장에 존재했음을 매우 잘 증명한다. 예를 들어 1789년 10월 5일과 6일, 여성들이 국왕에게 빵을 요구하고 그를 파리로 데려오기 위해 베르사유로 갔을 때, 그들은 행렬의 선두에 서 있다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t4">유형 4</span> <code>L'auteure</code> = D. Godineau (어휘적 대용) / <code>elle</code> = D. Godineau (문법적 대용) / <code>elles</code> = les femmes, <code>le</code> = le Roi (문법적 대용)</li>
+        <li><span class="tag t2">유형 2</span> <code>présentes</code> (les femmes 여성복수)</li>
+        <li><span class="tag t5">유형 5</span> <code>entrer dans le vif du sujet</code>(= <code>aborder le sujet lui-même, le cœur du problème</code> 핵심 주제로 들어가다), <code>en tête du cortège</code>(행렬 선두에)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 4단락</span>
+      <p class="fr-text">
+        D. Godineau explique comment <span class="hl2">est née</span> en mai 1793 la Société des Citoyennes Républicaines Révolutionnaires ; elle <span class="hl5">retrace</span> très minutieusement les relations que <span class="hl4">cette Société</span> <span class="hl5">entretient</span> avec les différents groupes révolutionnaires et comment <span class="hl4">ces relations</span> évoluent au cours des mois. D'abord assez bien <span class="hl2">acceptées</span> par les hommes, les « tricoteuses », qui assistent depuis les tribunes à toutes les discussions, <span class="hl3">ne se gênent pas</span> pour intervenir, souvent vigoureusement ! Elles finiront par voir leur club <span class="hl2">interdit</span> à l'automne 1793. Le rapporteur du Comité de Sûreté générale <span class="hl5">prononce un discours</span> devant la Convention dans lequel il rappelle la « nature » des femmes (la douceur, le dévouement, la charité et non le raisonnement) qui <span class="hl4">leur</span> interdit, toujours par « nature », d'exercer des fonctions politiques. Elles doivent donc remplir leur rôle naturel : <span class="hl4">celui</span> d'épouse et de mère. Et rester à la maison !
+      </p>
+      <div class="ko-text">
+        D. 고디노는 1793년 5월 '혁명공화국 여성협회'가 어떻게 탄생했는지 설명한다. 그녀는 이 협회가 여러 혁명 단체들과 어떤 관계를 유지했는지, 그리고 이 관계가 몇 달 동안 어떻게 변화했는지 매우 세밀하게 회고한다. 처음에는 남성들에게 꽤 잘 받아들여졌던 '뜨개질하는 여성들'은 방청석에서 모든 토론을 참관하며, 종종 격렬하게 개입하는 것을 전혀 꺼리지 않는다! 그들은 마침내 1793년 가을 자신들의 클럽이 금지당하는 것을 보게 된다. 치안위원회 보고자는 국민공회 앞에서 담화를 발표하여, 여성의 '본성'(이성적 추론이 아니라 온화함, 헌신, 자애)을 상기시키는데, 이 본성이 여성들에게 공직을 수행하는 것을 금한다. 따라서 여성들은 천성적 역할, 즉 아내와 어머니의 역할을 다하고 집에 머물러야 한다는 것이다!
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <code>est née</code>(être 자동사, 주어 la Société 여성단수) / <code>acceptées</code>(수동 과거분사구문, les tricoteuses 여성복수) / <code>voir leur club interdit</code>(5형식 수동, leur club 남성단수)</li>
+        <li><span class="tag t4">유형 4</span> <code>cette Société</code>, <code>ces relations</code>(지시형용사 대용) / <code>leur</code> = aux femmes / <code>celui</code> = le rôle (지시대명사, 문법적 대용)</li>
+        <li><span class="tag t3">유형 3</span> <code>ne se gênent pas</code> (부정의 <code>ne~pas</code>: 불편해하지 않는다/꺼리지 않는다)</li>
+        <li><span class="tag t5">유형 5</span> <code>retracer</code>(= <code>raconter, relater un événement passé</code>), <code>entretenir</code>(= <code>maintenir</code>), <code>finir par + inf</code>, <code>prononcer un discours</code>, <code>remplir son rôle</code></li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 5단락</span>
+      <p class="fr-text">
+        <span class="hl4">Cette recherche</span> nous permet de mieux comprendre qui étaient ces femmes révolutionnaires : elles appartiennent le plus souvent au monde du petit commerce, sont <span class="hl2">libres</span> (elles gagnent leur vie et <span class="hl3">n'ont généralement pas</span> de charge de famille). Elles <span class="hl5">n'ont pas leur langue dans la poche</span> et savent en général lire et écrire... <span class="hl4">L'auteure</span> <span class="hl5">soulève un point</span> très curieux : alors qu'elles exigent de pouvoir porter les armes, d'aller se battre, de participer aux débats publics, elles <span class="hl3">ne revendiqueront pas</span> le droit de vote.
+      </p>
+      <div class="ko-text">
+        이 연구는 우리가 이 혁명 여성들이 누구였는지 더 잘 이해하게 해준다. 그들은 대개 소상공인 계층에 속하며 자유롭다(스스로 생계를 꾸리고 대체로 부양가족이 없다). 그들은 말주변이 좋으며 일반적으로 읽고 쓸 줄 안다. 저자는 매우 흥미로운 의문점을 제기한다. 그들은 무기를 소지하고, 싸우러 나가고, 공공 토론에 참여할 수 있기를 요구하는 반면, 투표권은 요구하지 않을 것이다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t4">유형 4</span> <code>Cette recherche</code> = ce livre, ce travail, cet ouvrage (어휘적 대용) / <code>L'auteure</code> = D. Godineau</li>
+        <li><span class="tag t3">유형 3</span> <code>n'ont ... pas</code>, <code>ne revendiqueront pas</code> (부정의 <code>ne~pas</code>)</li>
+        <li><span class="tag t5">유형 5</span> <code>ne pas avoir sa langue dans la poche</code>(말주변이 좋다), <code>soulever un point/problème</code>(= <code>faire apparaître</code> 문제를 제기하다), <code>revendiquer</code>(요구하다), <code>débats publics</code>(남성복수)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">6과 — 6~7단락</span>
+      <p class="fr-text">
+        <span class="hl4">Cet ouvrage</span> fort bien <span class="hl2">écrit</span>, <span class="hl3">n'est jamais</span> <span class="hl5">pédant</span> ou <span class="hl5">pesant</span>. C'est <span class="hl5">une mine d'informations</span> aussi bien pour les historiens que pour <span class="hl5">le grand public</span>.<br>
+        Mentionnons pour finir les <span class="hl2">nombreuses</span> <span class="hl5">annexes</span> (chronologie <span class="hl2">détaillée</span> des événements de 1793, documents <span class="hl2">extraits</span> des archives de la police <span class="hl2">parisienne</span>, portraits d'une vingtaine de femmes révolutionnaires...) qui apportent de <span class="hl2">précieux</span> compléments d'information.
+      </p>
+      <div class="ko-text">
+        매우 잘 쓰인 이 저서는 결코 현학적이라거나 둔중하지 않다. 역사가들에게뿐만 아니라 일반 대중에게도 정보의 보고(보물창고)이다.<br>
+        끝으로 귀중한 추가 정보를 제공하는 수많은 부록(1793년 사건의 상세한 연대기, 파리 경시청 고문서에서 발췌한 자료들, 20여 명의 혁명 여성 인물 초상 등)을 언급하자.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t4">유형 4</span> <code>Cet ouvrage</code> = ce livre, ce travail, cette recherche (어휘적 대용 핵심 4종 세트!)</li>
+        <li><span class="tag t3">유형 3</span> <code>n'est jamais</code> (부정의 <code>ne~jamais</code>: 결코 ~하지 않다)</li>
+        <li><span class="tag t2">유형 2</span> <code>écrit</code>(cet ouvrage 남단), <code>nombreuses</code>(annexes 여복), <code>détaillée</code>(chronologie 여단), <code>extraits</code>(documents 남복, <code>extraire</code> pp.), <code>parisienne</code>(la police 여단), <code>précieux</code>(compléments 남복)</li>
+        <li><span class="tag t5">유형 5</span> <code>pédant</code>(= <code>prétentieux</code> 현학적인), <code>pesant</code>(= <code>lourd</code> 둔중한), <code>une mine d'informations</code>(정보의 보고), <code>le grand public</code>(일반 대중), <code>annexes</code>(부록/색인)</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ================= 7과 ================= -->
+  <section id="ch7" class="chapter">
+    <div class="chap-banner">
+      <h2>7과. AU SECOURS, VENISE COULE ! (도와주세요, 베네치아가 가라앉고 있어요!)</h2>
+      <p>핵심 출제 유형: 유형 1(9단락 간접화법 시제변환), 유형 3(11단락 éviter que + 허사 ne), 유형 2(수동태·5형식 성수일치), 유형 5(관광 어휘·관용표현·공통어근)</p>
+    </div>
+
+    <article class="para-card">
+      <span class="para-num">7과 — 1~3단락</span>
+      <p class="fr-text">
+        Je <span class="hl3">n'étais pas</span> <span class="hl2">retournée</span> à Venise depuis quinze ans et je me réjouissais de revoir <span class="hl4">cette ville merveilleuse</span>. Un week-end <span class="hl5">en amoureux</span>. Cela a été <span class="hl5">une douche froide</span> malgré le temps <span class="hl2">ensoleillé</span>. Je <span class="hl3">ne crois pas</span> que j'<span class="hl4">y</span> retournerai un jour... comme dit la chanson. <span class="hl2">Quelle</span> <span class="hl5">déception</span> !<br>
+        D'accord, c'est vrai que le changement climatique favorise les crues <span class="hl2">régulières</span>, que la ville <span class="hl2">est construite</span> sur pilotis et que le sel ronge les fondements des palais...<br>
+        Tout cela est vrai mais <span class="hl5">l'afflux massif de touristes</span> compte aussi pour beaucoup dans la <span class="hl5">dégradation</span> de la ville. Embouteillages monstres sur le Grand Canal du matin au soir, tonnes de déchets dans les rues et dans l'eau, bruit continu, bousculades...
+      </p>
+      <div class="ko-text">
+        나는 15년 동안 베네치아에 다시 가보지 않았고 이 멋진 도시를 다시 보게 되어 기뻤다. 연인끼리의 주말여행이었다. 화창한 날씨에도 불구하고 그것은 찬물을 끼얹은 듯한 큰 실망이었다. 언젠가 다시 그곳에 돌아갈 것 같지 않다... 노래 가사처럼. 얼마나 실망스러운가!<br>
+        맞다, 기후변화가 잦은 침수를 부추기고, 도시가 말뚝(필로티) 위에 지어졌으며, 소금이 궁전들의 토대를 부식시키고 있다는 것은 사실이다.<br>
+        그 모든 것이 사실이지만 관광객의 대규모 쇄도 역시 도시의 훼손에 큰 비중을 차지한다. 아침부터 저녁까지 대운하의 극심한 교통체증, 거리와 물 위의 수 톤의 쓰레기, 끊임없는 소음, 떠밀림...
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <code>n'étais pas retournée</code>(être 조동사 대과거, 화자 여성단수 일치), <code>est construite</code>(수동태, la ville 여성단수, <code>construire</code> pp.), <code>Quelle déception</code>(여성단수 감탄)</li>
+        <li><span class="tag t4">유형 4</span> <code>cette ville merveilleuse</code> = Venise (어휘적 대용), <code>y</code> = à Venise (문법적 대용)</li>
+        <li><span class="tag t5">유형 5</span> <code>en amoureux</code>(연인끼리), <code>une douche froide</code>(찬물을 끼얹은 듯한 실망), <code>déception / déçu(e) / décevoir</code>(파생어), <code>l'afflux</code>(쇄도), <code>dégradation</code>(훼손/악화)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">7과 — 4~5단락</span>
+      <p class="fr-text">
+        Venise, 50 000 habitants (il y <span class="hl4">en</span> avait le <span class="hl5">triple</span> à l'époque de Casanova) mais 30 millions de touristes chaque année. 30 millions. Un vrai <span class="hl5">raz-de-marée</span> ! Des <span class="hl5">hordes</span> de touristes qui se massent tous aux mêmes endroits : la place Saint-Marc, le Pont des Soupirs, le Rialto...<br>
+        Parmi ces touristes, en effet, beaucoup sont <span class="hl2">pressés</span>. Ils descendent souvent de ces <span class="hl5">paquebots de croisière</span> <span class="hl2">monstrueux</span> qui « font » cinq ou six villes en cinq jours ; les passagers <span class="hl3">ne sont</span> à Venise <span class="hl3">que</span> pour quelques heures et sont <span class="hl2">épuisés</span>, pauvre troupeau <span class="hl2">mené</span> de main de maître par quelque guide qui <span class="hl5">cavale</span> en tête du groupe, parapluie <span class="hl2">ouvert</span> en signe de ralliement. Ils <span class="hl3">n'ont pas</span> le temps de souffler... sauf pour s'arrêter dans quelque boutique de souvenirs, souvenirs <span class="hl5">de pacotille</span> presque toujours <span class="hl2">fabriqués</span> en Chine.
+      </p>
+      <div class="ko-text">
+        베네치아, 주민 5만 명(카사노바 시대에는 그 세 배였다)에 매년 3천만 명의 관광객. 3천만 명이라니, 진정한 해일(쓰나미)이다! 산마르코 광장, 탄식의 다리, 리알토 다리 등 모두 똑같은 장소에 떼 지어 몰려드는 관광객 무리들...<br>
+        실제로 이 관광객들 중 상당수는 서두른다. 그들은 흔히 5일 만에 5~6개 도시를 '도는' 흉칙한 대형 크루즈 유람선에서 내린다. 승객들은 베네치아에 오직 몇 시간만 머물며 지쳐 있고, 집결 표식으로 우산을 펼친 채 무리 선두에서 헐레벌떡 뛰어다니는 가이드에게 노련하게 이끌리는 불쌍한 무리 같다. 그들은 숨 돌릴 틈조차 없다... 거의 항상 중국산 싸구려 기념품을 파는 기념품 가게에 들를 때만 빼고.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t4">유형 4</span> <code>en</code> = d'habitants (중성대명사, 문법적 대용)</li>
+        <li><span class="tag t2">유형 2</span> <code>pressés</code>, <code>épuisés</code>(남복), <code>monstrueux</code>(paquebots 남복), <code>mené</code>(troupeau 남단), <code>ouvert</code>(parapluie 남단), <code>fabriqués</code>(souvenirs 남복)</li>
+        <li><span class="tag t3">유형 3</span> <code>ne ... que</code>(오직 ~뿐, 제한 표현), <code>n'ont pas</code>(부정)</li>
+        <li><span class="tag t5">유형 5</span> <code>triple</code>(접두사 <code>tri-</code>), <code>hordes</code>(떼/무리), <code>cavaler</code>(= <code>galoper, marcher vite</code>), <code>de pacotille</code>(= <code>bas de gamme</code> 싸구려)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">7과 — 6~8단락</span>
+      <p class="fr-text">
+        Comme les citoyens d'autres villes, Barcelone, Palma, Rome, Florence, Dubrovnik, <span class="hl4">dont</span> la « <span class="hl5">touristophobie</span> » fait les gros titres des journaux régulièrement, les Vénitiens <span class="hl3">ne se sentent plus</span> chez eux et refusent de voir <span class="hl4">leur cité</span> <span class="hl2">transformée</span> en parc d'attractions, en musée.<br>
+        « On veut refaire de notre ville une vraie ville, une ville <span class="hl5">vivable</span>, humaine », disent-ils. Ils en appellent à la municipalité. Mais que peut-on faire ?<br>
+        D'abord, <span class="hl5">éloigner</span> les paquebots. L'une des plus grandes menaces vient en effet de l'afflux des paquebots de croisière, <span class="hl4">véritables immeubles flottants</span> qui <span class="hl3">ne se soucient guère</span> des vagues qu'ils provoquent en entrant chaque jour dans la lagune et qui amènent avec eux plusieurs milliers de passagers.
+      </p>
+      <div class="ko-text">
+        관광객 혐오 현상이 정기적으로 신문 1면을 장식하는 바르셀로나, 팔마, 로마, 피렌체, 두브로브니크 등 다른 도시 시민들처럼, 베네치아 주민들도 더 이상 자기 집처럼 편안함을 느끼지 못하며 자신들의 도시가 놀이공원이나 박물관으로 변모하는 것을 거부한다.<br>
+        "우리는 우리 도시를 다시 진짜 도시, 살기 좋고 인간적인 도시로 만들고 싶습니다"라고 그들은 말한다. 그들은 시 당국에 호소한다. 하지만 무엇을 할 수 있을까?<br>
+        첫째로, 대형 유람선을 멀리 떼어놓는 것이다. 가장 큰 위협 중 하나는 매일 석호로 들어오면서 일으키는 파도에는 전혀 신경 쓰지 않고 수천 명의 승객을 실어 나르는 진정한 '떠다니는 빌딩'인 크루즈 유람선의 유입에서 온다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <code>voir leur cité transformée</code> (5형식 수동, <code>leur cité</code> 여성단수에 일치!)</li>
+        <li><span class="tag t4">유형 4</span> <code>leur cité</code> = Venise (어휘적 대용), <code>véritables immeubles flottants</code> = les paquebots de croisière (어휘적 대용/별칭), <code>dont</code> = d'autres villes</li>
+        <li><span class="tag t3">유형 3</span> <code>ne se sentent plus</code>(더 이상 ~않다, 부정), <code>ne se soucient guère</code>(전혀 ~하지 않다, 부정)</li>
+        <li><span class="tag t5">유형 5</span> <code>touristophobie</code>(<code>touriste+o+phobie</code>), <code>vivable</code>(← <code>vivre</code>), <code>éloigner</code>(멀리 떼어놓다)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">7과 — 9단락 ★간접화법 핵심</span>
+      <p class="fr-text">
+        Les Vénitiens <span class="hl5">ont beau protester</span> depuis des années, ils se heurtent au très puissant lobby des agences de tourisme. Cependant, on peut espérer que les choses vont enfin bouger : <span class="hl1">la municipalité a décidé que les très gros bateaux ne pourraient plus traverser Venise et devraient accoster</span> à leur nouveau terminal, au port industriel de la Marghera.
+      </p>
+      <div class="ko-text">
+        베네치아 주민들이 수년간 아무리 항의해 봤자 소용없었고, 그들은 매우 강력한 여행사 로비에 부딪힌다. 하지만 마침내 상황이 움직일 것이라고 기대할 수 있다. 시 당국은 초대형 선박들이 더 이상 베네치아를 통과할 수 없고 마르게라 산업항의 새 터미널에 접안해야 한다고 결정했다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t1">유형 1</span> <strong>★본문 직출제 1순위</strong>: 직접화법 <code>pourront / devront</code>(단순미래) → 주절 과거(<code>a décidé que</code>)로 인해 <strong><code>pourraient / devraient</code>(조건법 현재)</strong>로 변환!</li>
+        <li><span class="tag t5">유형 5</span> <code>avoir beau + inf</code>(아무리 ~해 봤자 소용없다 = <code>Même si...</code>, 뒤에 <code>mais/pourtant</code> 금지!), <code>accoster</code>(접안하다, 공통어근 <code>côte</code>)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">7과 — 10~12단락 ★허사 ne 핵심</span>
+      <p class="fr-text">
+        Ensuite, canaliser les foules. Au printemps 2018, par exemple, au moment de la plus grande affluence, les touristes <span class="hl2">ont été obligés</span> d'emprunter des itinéraires spécifiques pour rejoindre les lieux les plus célèbres de la ville, comme la place Saint-Marc ou le pont du Rialto. Et de laisser les Vénitiens un peu respirer. Il est même question de <span class="hl2">rendre payants</span> les places ou les ponts les plus <span class="hl2">visités</span>, comme la place Saint-Marc, par exemple.<br>
+        Enfin, limiter les offres de logements touristiques. Depuis 2017, la création de nouveaux hôtels dans le centre-ville <span class="hl2">est</span> par exemple <span class="hl2">interdite</span>. La Ville veut aussi réduire le nombre d'appartements Airbnb pour <span class="hl3">éviter que le centre ne se transforme</span> en musée et <span class="hl3">que le prix des appartements, déjà prohibitif, ne grimpe plus encore</span>.<br>
+        Oui, mais ce tourisme rapporte beaucoup d'argent, cela génère des milliers d'emplois, objectera-t-on. Hum... Pas sûr que cela profite vraiment aux Vénitiens eux-mêmes. Les magasins traditionnels ferment tour à tour pour laisser la place aux boutiques de souvenirs <span class="hl5">bas de gamme</span>, made in China.
+      </p>
+      <div class="ko-text">
+        다음으로, 인파를 분산시키는 것이다. 예를 들어 2018년 봄 가장 혼잡한 시기에 관광객들은 산마르코 광장이나 리알토 다리 같은 도시에서 가장 유명한 장소에 가기 위해 지정된 경로를 이용해야만 했다. 그리고 베네치아 주민들이 조금 숨 쉴 수 있게 해주어야 했다. 심지어 산마르코 광장처럼 가장 방문객이 많은 광장이나 다리를 유료화하는 것까지 논의되고 있다.<br>
+        마지막으로, 관광용 숙소 공급을 제한하는 것이다. 예를 들어 2017년부터 도심 내 신규 호텔 신설이 금지되었다. 시는 또한 도심이 박물관으로 변하고, 이미 터무니없이 비싼 아파트 가격이 한층 더 폭등하는 것을 피하기 위해 에어비앤비 아파트 수를 줄이려 한다.<br>
+        그렇다, 하지만 이 관광업이 많은 돈을 벌어다 주고 수천 개의 일자리를 창출한다고 반박할 것이다. 음... 그것이 정말 베네치아 주민 자신들에게 이익이 될지는 확실치 않다. 전통 상점들은 중국산 싸구려 기념품 가게에 자리를 내주고 차례차례 문을 닫고 있다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t3">유형 3</span> <strong>★핵심 허사의 ne (최빈출 함정!)</strong>: <code>éviter que le centre <strong>ne</strong> se transforme ... et que le prix ... <strong>ne</strong> grimpe plus encore</code> — <code>éviter que</code> 뒤의 허사 <code>ne</code>! 특히 <code>ne grimpe plus encore</code>는 부정의 <code>ne~plus</code>(더 이상 ~않다)가 아니라 <strong>허사 <code>ne</code> + <code>plus encore</code>(한층 더)</strong>이므로 "가격이 한층 더 치솟는 것을 피하기 위해"로 해석해야 함!</li>
+        <li><span class="tag t2">유형 2</span> <code>ont été obligés</code>(복합과거 수동태, les touristes 남복), <code>rendre payants ... les plus visités</code>(목적어 les places[여복] ou les ponts[남복] → 남복 일치!), <code>la création ... est interdite</code>(수동태, 여성단수)</li>
+        <li><span class="tag t5">유형 5</span> <code>prohibitif</code>(터무니없이 비싼), <code>le prix grimpe</code>(가격이 폭등하다: <code>monter/grimper/s'envoler/flamber</code> ↔ <code>baisser/chuter/dégringoler</code>), <code>bas de gamme</code>(싸구려 ↔ <code>haut de gamme</code>)</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ================= 8과 ================= -->
+  <section id="ch8" class="chapter">
+    <div class="chap-banner">
+      <h2>8과. Chanel (Défilé prêt-à-porter printemps-été 2019)</h2>
+      <p>핵심 출제 유형: 유형 2(과거분사·형용사 성수일치 및 영어 차용어 불변 최다 분포!), 유형 4(il/elle/certaines/d'autres), 유형 5(패션·직업 어휘, coudre 활용)</p>
+    </div>
+
+    <article class="para-card">
+      <span class="para-num">8과 — 1~3단락 ★성수일치 핵심 구역</span>
+      <p class="fr-text">
+        Avant la collection haute couture, la collection prêt-à-porter printemps-été 2019 <span class="hl2">s'est déroulée</span> dans la <span class="hl5">fébrilité</span> habituelle. Les défilés <span class="hl2">se sont succédé</span> au rythme de deux ou trois par jour et il fallait courir d'un lieu à l'autre pour découvrir les tendances de la mode ; mais qu'on aime ou qu'on <span class="hl3">n'aime pas</span>, c'est toujours un spectacle <span class="hl5">éblouissant</span> qui révèle le désir de plaire ou d'étonner.<br>
+        Le plaisir complet, on <span class="hl4">l'</span>a <span class="hl2">eu</span> chez Chanel qui retrouvait le Grand Palais pour son défilé prêt-à-porter, dans un décor <span class="hl5">à couper le souffle</span>. Sous la grande verrière, nous étions à la plage ! Une vraie plage avec ses vagues qui roulaient sur une bande de sable fin, ses dunes, ses maîtres-nageurs vigilants et des mannequins qui se déplaçaient pieds nus sur le sable, ou qui pataugeaient parfois dans l'eau, leurs chaussures à la main ! Nous avons assisté ainsi à un défilé inattendu, surprenant qui <span class="hl2">m'a séduite</span>, qui <span class="hl2">nous a tous séduits</span>.<br>
+        C'est une symphonie en noir et blanc et en couleurs qui <span class="hl2">nous a été offerte</span>.
+      </p>
+      <div class="ko-text">
+        오트 쿠튀르 컬렉션에 앞서 2019 봄-여름 기성복 컬렉션이 여느 때처럼 들뜬 열기 속에서 진행되었다. 패션쇼들이 하루에 두세 번꼴로 잇따랐고 유행 경향을 발견하기 위해 이 장소에서 저 장소로 뛰어다녀야 했다. 하지만 좋아하든 좋아하지 않든, 그것은 언제나 기쁘게 하거나 놀라게 하려는 욕구를 드러내는 눈부신 쇼이다.<br>
+        완전한 즐거움은 숨이 멎을 듯한 무대 장치 속에서 기성복 쇼를 위해 그랑 팔레로 돌아온 샤넬에서 누렸다. 거대한 유리 지붕 아래 우리는 해변에 있었다! 고운 모래사장 위로 밀려오는 파도, 모래언덕, 경계하는 안전요원들, 그리고 모래 위를 맨발로 걷거나 때로는 신발을 손에 든 채 물속을 첨벙거리며 걷는 모델들이 있는 진짜 해변이었다! 이렇게 우리는 나를 매혹시켰고 우리 모두를 매혹시킨 뜻밖의 놀라운 패션쇼를 관람했다.<br>
+        우리에게 선사된 것은 흑백과 다채로운 색채의 교향곡이었다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <strong>★초빈출 성수일치 5종</strong>:
+          ① <code>s'est déroulée</code>(수동 대명동사, la collection 여단 일치)
+          ② <code>se sont succédé</code>(<strong>불일치!</strong> <code>succéder à</code> → se는 COI)
+          ③ <code>on l'a eu</code>(선행 COD <code>l'</code> = le plaisir 남단 → 불변)
+          ④ <code>m'a séduite</code>(화자 여단 COD), <code>nous a tous séduits</code>(남복 COD)
+          ⑤ <code>nous a été offerte</code>(복합과거 수동태, 선행사 une symphonie 여단 일치; <code>nous</code>는 COI, <code>été</code> 불변)
+        </li>
+        <li><span class="tag t5">유형 5</span> <code>la fébrilité</code>(들뜬 열기), <code>à couper le souffle</code>(숨이 멎을 듯한), <code>patauger</code>(첨벙거리며 걷다), <code>un mannequin</code>(항상 남성명사)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">8과 — 4단락 ★형용사 성수일치 집중</span>
+      <p class="fr-text">
+        Je <span class="hl3">n'ai jamais</span> été une fervente admiratrice du fameux tailleur Chanel. <span class="hl4">Il</span> est là, mais <span class="hl2">revu et corrigé</span> ; on est loin de la coupe <span class="hl2">stricte</span>, du tweed épais et si peu <span class="hl5">seyant</span>. Le tailleur Chanel aujourd'hui est en tweed, mais un tweed rose, vert pastel, ou blanc légèrement scintillant ; <span class="hl4">il</span> est aussi en cuir ; la veste est parfois largement <span class="hl2">échancrée</span>, parfois très près du corps ; <span class="hl4">elle</span> <span class="hl2">est portée</span> sur des jupes ultra <span class="hl2">courtes, dansantes</span>, ou sur des pantalons <span class="hl2">larges et longs</span> qui frôlent la cheville ; <span class="hl4">elle</span> accompagne parfois des jupes <span class="hl2">longues</span> bien <span class="hl2">fendues</span> jusqu'en haut de la cuisse, ou des jupes à pans qui s'envolent au moindre souffle d'air. <span class="hl4">Elle</span> contraste avec des <span class="hl2">leggings noirs</span>. On a vu passer, trop rapidement à notre goût, des combinaisons en jean, des robes en tulle, en voile transparent, des chemisiers en soie ou en organza qui laissent passer la lumière.
+      </p>
+      <div class="ko-text">
+        나는 유명한 샤넬 투피스 정장의 열렬한 팬이었던 적이 한 번도 없다. 그것은 여전히 거기 있지만 새롭게 수정·보완되었다. 엄격한 재단과 두껍고 맵시가 별로 나지 않는 트위드와는 거리가 멀다. 오늘날 샤넬 투피스는 트위드 소재이되 분홍, 파스텔 그린, 살짝 반짝이는 흰색 트위드이며 가죽 소재이기도 하다. 재킷은 때로는 깊게 파였고 때로는 몸에 딱 붙는다. 그것은 초미니의 하늘거리는 치마나 발목을 스치는 넓고 긴 바지 위에 입혀진다. 때로는 허벅지 위까지 깊게 트임이 들어간 긴 치마나 아주 작은 바람결에도 나부끼는 여러 폭의 치마와 어우러진다. 또 검은색 레깅스와 대조를 이룬다. 우리 입맛엔 너무 빠르게 지나가 버렸지만, 데님 점프슈트, 튤과 투명 보일 원피스, 빛을 투과시키는 실크나 오간자 블라우스도 지나가는 것을 보았다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <code>revu et corrigé</code>(tailleur 남단) / <code>échancrée, portée</code>(la veste 여단) / <code>jupes ultra courtes, dansantes</code>(여복) / <code>pantalons larges et longs</code>(남복) / <code>jupes longues bien fendues</code>(여복) / <code>des leggings noirs</code>(영어 차용 명사 복수 <code>-s</code> + 형용사 <code>noirs</code> 남복 일치)</li>
+        <li><span class="tag t4">유형 4</span> <code>Il</code> = le tailleur Chanel / <code>Elle</code> = la veste (문법적 대용)</li>
+        <li><span class="tag t5">유형 5</span> <code>seyant(e)</code>(= <code>qui va bien</code> 잘 어울리는), <code>échancré(e)</code>(깊게 파인), <code>en + 소재</code>(en tweed/cuir/jean/tulle/soie)</li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">8과 — 5~9단락 ★영어 차용어 &amp; 명사문</span>
+      <p class="fr-text">
+        <span class="hl5">Que dire</span> des robes <span class="hl2">longues</span> ! C'est un enchantement ! J'ai adoré ces robes à la fois <span class="hl2">classiques</span> et <span class="hl2">glamour</span>.<br>
+        <span class="hl4">Certaines</span> prennent un petit air sage sous un léger boléro <span class="hl2">brodé</span> de <span class="hl2">ravissantes</span> roses <span class="hl2">pâles</span>.<br>
+        <span class="hl4">D'autres</span>, en satin, suivent étroitement les contours du corps et <span class="hl4">lui</span> donnent une ligne simple et <span class="hl2">sexy</span>.<br>
+        Beaucoup d'accessoires pour l'été. De nombreux bracelets aux poignets, de grands colliers, sur deux et trois rangs, des sacs de formes très diverses, <span class="hl2">assortis</span> à la couleur des vêtements, ou parfois du même tissu ; les <span class="hl5">modistes</span> <span class="hl2">ont prévu</span> un été chaud, puisqu'elles <span class="hl2">ont créé</span> de <span class="hl2">nombreuses</span> capelines de paille et des casquettes.<br>
+        <span class="hl5">Pas de gants</span> bien sûr, mais quelques mitaines en dentelle <span class="hl2">noire</span>.
+      </p>
+      <div class="ko-text">
+        긴 드레스에 대해서는 무슨 말을 하겠는가! 황홀경 그 자체다! 나는 클래식하면서도 동시에 고혹적인 이 드레스들에 열광했다.<br>
+        어떤 드레스들은 매혹적인 연분홍 장미가 수놓인 가벼운 볼레로 아래 약간 단정한 분위기를 띤다.<br>
+        새틴 소재의 다른 드레스들은 몸의 윤곽을 팽팽히 따라 흐르며 몸에 단순하고 섹시한 라인을 선사한다.<br>
+        여름용 액세서리도 많다. 손목의 수많은 팔찌, 두세 줄짜리 큰 목걸이, 옷 색깔과 매치되거나 때로는 같은 원단으로 만든 매우 다양한 형태의 가방들. 모자 디자이너들은 더운 여름을 예상했는데, 수많은 챙 넓은 밀짚모자와 캡 모자를 만들어 냈기 때문이다.<br>
+        물론 장갑은 없지만 검은 레이스 반장갑 몇 점이 있다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <strong>★영어 차용 형용사 불변 함정</strong>: <code>ces robes <strong>glamour</strong></code>(glamoures ✘), <code>une ligne simple et <strong>sexy</strong></code>(sexie ✘) / <code>des sacs ... assortis</code>(남복) / <code>ont prévu, ont créé</code>(avoir + COD 후치 → 불일치!)</li>
+        <li><span class="tag t4">유형 4</span> <code>Certaines / D'autres</code> = des robes longues / <code>lui</code> = au corps</li>
+        <li><span class="tag t5">유형 5</span> <code>Que dire...</code>(의문사+동사원형), <code>Pas de gants</code>(명사문), <code>modiste</code>(여성용 모자 디자이너), <code>de + 복수형용사 + 복수명사</code></li>
+      </ul>
+    </article>
+
+    <article class="para-card">
+      <span class="para-num">8과 — 10~11단락 ★COI 불일치 &amp; 직업명사</span>
+      <p class="fr-text">
+        Les dessins <span class="hl2">faits</span> à la main sur les tissus et les broderies apportent à cette collection quelque chose de précieux. J'aurai une petite réserve : le nom de Chanel qui s'affiche en grand sur une quantité de vêtements, de ceintures, de sacs, etc.<br>
+        Mais le retour sur le sable de tous les mannequins qui se pressaient dans un désordre joyeux, jeune, coloré et sophistiqué <span class="hl2">m'a rendu</span> mon plaisir. Nous étions tous <span class="hl5">sous le charme</span> : aussi bien les vedettes du grand écran, du petit écran, du sport et de la politique que les critiques de Paris et d'ailleurs. Tout le monde a applaudi. Bravo au créateur, mais bravo aussi aux <span class="hl5">petites mains</span>, à <span class="hl4">celles</span> qui <span class="hl5">cousent</span>, qui assemblent, aux <span class="hl5">brodeurs</span>, aux <span class="hl5">bottiers</span>, aux <span class="hl5">modistes</span>, à tous les artisans qui contribuent à faire de cette présentation un spectacle <span class="hl5">féerique</span>.
+      </p>
+      <div class="ko-text">
+        원단 위에 손으로 그린 그림들과 자수들은 이 컬렉션에 귀중한 무언가를 더해 준다. 살짝 아쉬운 점이 하나 있다면, 수많은 옷과 벨트, 가방 등에 샤넬 이름이 대문짝만하게 새겨져 있다는 것이다.<br>
+        하지만 즐겁고 젊고 다채로우며 세련된 무질서 속에 몰려든 모든 모델들의 모래사장 귀환이 내 즐거움을 되돌려 주었다. 우리는 모두 매력에 빠졌다. 영화계, 방송계, 스포츠계, 정계의 스타들뿐만 아니라 파리와 타지의 비평가들까지도. 모두가 박수를 보냈다. 디자이너에게도 브라보, 하지만 바느질하고 옷감을 이어 붙이는 아틀리에 재봉사들('작은 손들'), 자수 장인들, 수제화 장인들, 모자 디자이너들, 그리고 이 발표회를 동화 같은 환상적 쇼로 만드는 데 기여한 모든 장인들에게도 브라보를 보낸다.
+      </div>
+      <ul class="notes">
+        <li><span class="tag t2">유형 2</span> <code>Les dessins faits à la main</code>(남복 일치) / <strong>★함정</strong> <code>m'a rendu mon plaisir</code> (<strong>불일치!</strong> <code>rendre qch à qqn</code>에서 <code>m'</code>은 COI, COD <code>mon plaisir</code>는 동사 뒤!)</li>
+        <li><span class="tag t4">유형 4</span> <code>celles</code> = les petites mains (지시대명사, 문법적 대용)</li>
+        <li><span class="tag t5">유형 5</span> <code>être sous le charme</code>(매력에 빠지다), <code>petites mains</code>(항상 여성형, 아틀리에 숙련 재봉사), <code>cousent</code>(동사 <code>coudre</code> 3인칭 복수현재!), <code>brodeurs / bottiers / modistes</code>(직업명사), <code>féerique</code>(환상적인)</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleKo() {
+    document.body.classList.toggle('hide-ko');
+    document.getElementById('btn-ko').textContent = document.body.classList.contains('hide-ko') ? '번역 보기' : '번역 숨기기';
+  }
+  function toggleNotes() {
+    document.body.classList.toggle('hide-notes');
+    document.getElementById('btn-notes').textContent = document.body.classList.contains('hide-notes') ? '출제포인트 보기' : '출제포인트 숨기기';
+  }
+</script>
+</body>
+</html>
