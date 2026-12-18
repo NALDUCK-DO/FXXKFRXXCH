@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03. 유형 5 어휘·동의어·파생어 암기장 &amp; 본문 빈칸 워크북</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-soft: #eff6ff; --teal: #0d9488;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.68;
+  }
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-dark { background: #1e293b; color: #fff; border-color: #1e293b; }
+  .container { max-width: 1040px; margin: 24px auto 60px; padding: 0 20px; }
+  .header-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 26px; margin-bottom: 18px;
+  }
+  .header-box h1 { margin: 0 0 6px; font-size: 23px; }
+  .header-box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.8px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: #f8fafc; font-weight: 700; color: #334155; }
+  .fr-col { font-family: Georgia, serif; font-weight: 700; color: #0f172a; transition: .15s; }
+  .ko-col { color: #334155; transition: .15s; }
+  body.hide-fr .fr-col { color: transparent; background: #e2e8f0; border-radius: 4px; user-select: none; cursor: pointer; }
+  body.hide-fr .fr-col:hover, body.hide-fr .fr-col.peek { color: #0f172a; background: #fef3c7; }
+  body.hide-ko .ko-col { color: transparent; background: #e2e8f0; border-radius: 4px; user-select: none; cursor: pointer; }
+  body.hide-ko .ko-col:hover, body.hide-ko .ko-col.peek { color: #334155; background: #fef3c7; }
+  .hint-pill {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 5px;
+    background: #e0f2fe; color: #0369a1; margin-left: 4px; font-family: 'Pretendard', sans-serif;
+  }
+  .wb-item {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 11px;
+  }
+  .wb-fr { font-family: Georgia, serif; font-size: 15.5px; color: #0f172a; margin-bottom: 8px; line-height: 1.85; }
+  .blank-slot {
+    display: inline-block; min-width: 100px; border-bottom: 2px solid #0d9488;
+    text-align: center; font-weight: 700; color: #0d9488; padding: 0 6px;
+  }
+  .btn-ans {
+    background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;
+    padding: 5px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .ans-box {
+    display: none; margin-top: 8px; padding: 9px 13px; border-radius: 8px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 13.8px; color: #065f46;
+  }
+  .ans-box.show { display: block; }
+  .ans-key { font-family: Georgia, serif; font-weight: 800; color: #047857; font-size: 15px; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+    .topnav, .tabs, .btn-ans { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+    .ans-box { display: block !important; }
+    .wb-item, .card { break-inside: avoid; }
+    body.hide-fr .fr-col, body.hide-ko .ko-col { color: #0f172a !important; background: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-links">
+    <a href="00_4일_공부계획_가이드.html">00. 4일 공부계획</a>
+    <a href="01_본문_완전정복_노트.html">01. 본문 완전정복</a>
+    <a href="02_유형1-4_문법요약_본문드릴.html">02. 유형 1~4 드릴</a>
+    <a href="03_유형5_어휘_파생어_빈칸워크북.html" class="active">03. 유형 5 어휘·빈칸</a>
+    <a href="04_실전모의고사_직전치트시트.html">04. 실전 모의고사·치트시트</a>
+  </div>
+  <div class="controls">
+    <button class="btn" id="btn-fr" onclick="toggleHide('hide-fr', this, '불어 가리기', '불어 보이기')">불어 가리기</button>
+    <button class="btn" id="btn-ko" onclick="toggleHide('hide-ko', this, '뜻 가리기', '뜻 보이기')">뜻 가리기</button>
+    <button class="btn btn-primary" id="btn-all" onclick="toggleAllAns()">빈칸 정답 모두 보기</button>
+    <button class="btn btn-dark" onclick="window.print()">인쇄 / PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="header-box">
+    <h1>03. 유형 5 대비 어휘·동의어·파생어 암기장 &amp; 본문 빈칸 워크북 (DAY 3)</h1>
+    <p>상단 <strong>[불어 가리기]</strong> 버튼을 누르면 암기 모드가 켜집니다(가려진 칸에 마우스를 올리면 살짝 확인 가능). 암기 후 본문 빈칸 워크북으로 실전 테스트하세요!</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showPanel('v-syn', this)">① 어휘·동의어·관용표현 암기장</button>
+    <button class="tab-btn" onclick="showPanel('v-der', this)">② 파생어·어원·직업명사 암기장</button>
+    <button class="tab-btn" onclick="showPanel('v-wb', this)">③ 본문 빈칸 완성 워크북 (실전 힌트형)</button>
+  </div>
+
+  <!-- ================= 1. 어휘·동의어·관용표현 ================= -->
+  <section id="v-syn" class="panel active">
+    <div class="card">
+      <h2>6과 핵심 어휘 · 동의어 · 관용표현</h2>
+      <table>
+        <thead><tr><th style="width:28%">프랑스어 표현</th><th style="width:32%">한국어 뜻</th><th>동의어 / 비교·용법 힌트</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-col">un ouvrage</td><td class="ko-col">저서, 학술서적/문학작품</td><td><code>un livre, un travail, une recherche</code></td></tr>
+          <tr><td class="fr-col">la réédition / être réédité</td><td class="ko-col">재판, 재출판 / 재출판되다</td><td><code>l'édition</code>(편집/판), <code>éditer</code>(출판하다)</td></tr>
+          <tr><td class="fr-col">les annexes (f.pl)</td><td class="ko-col">부록, 색인</td><td><code>mettre en annexe</code>(부록에 싣다)</td></tr>
+          <tr><td class="fr-col">dépeindre</td><td class="ko-col">(그림 그리듯) 생생하게 묘사하다</td><td>cf. <code>décrire</code>(객관적 묘사) / 3인칭 단수 <code>dépeint</code></td></tr>
+          <tr><td class="fr-col">retracer (un événement)</td><td class="ko-col">(과거 사건을) 회고하다, 되짚다</td><td>= <code>raconter, relater un événement passé</code></td></tr>
+          <tr><td class="fr-col">soulever (un problème/point)</td><td class="ko-col">문제·의문점을 제기하다</td><td>= <code>faire apparaître</code> (감춰진 것을 들추어내다)</td></tr>
+          <tr><td class="fr-col">souligner</td><td class="ko-col">강조하다</td><td>= <code>mettre l'accent sur, insister sur</code></td></tr>
+          <tr><td class="fr-col">entretenir (des relations)</td><td class="ko-col">(관계를) 유지하다</td><td>= <code>maintenir</code></td></tr>
+          <tr><td class="fr-col">consacrer A à B</td><td class="ko-col">A를 B에 할애하다/바치다</td><td><code>consacrer un livre à un thème / à + inf</code></td></tr>
+          <tr><td class="fr-col">pédant(e)</td><td class="ko-col">현학적인, 잘난 체하는</td><td>= <code>prétentieux</code></td></tr>
+          <tr><td class="fr-col">pesant(e)</td><td class="ko-col">무거운, 둔중한 (문체)</td><td>= <code>lourd</code></td></tr>
+          <tr><td class="fr-col">le grand public</td><td class="ko-col">일반 대중</td><td>= <code>l'ensemble du public, toutes catégories confondues</code></td></tr>
+          <tr><td class="fr-col">entrer dans le vif du sujet</td><td class="ko-col">핵심 주제로 들어가다</td><td>= <code>aborder le sujet lui-même, le cœur du problème</code></td></tr>
+          <tr><td class="fr-col">ne pas avoir sa langue dans la poche</td><td class="ko-col">말주변이 좋다, 달변이다</td><td>6과 5단락 관용표현</td></tr>
+          <tr><td class="fr-col">une mine d'informations</td><td class="ko-col">정보의 보물창고(보고)</td><td><code>mine</code> = 광산</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>7과 핵심 어휘 · 동의어 · 반의어 · 관용표현</h2>
+      <table>
+        <thead><tr><th style="width:28%">프랑스어 표현</th><th style="width:32%">한국어 뜻</th><th>동의어 / 반의어 / 힌트</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-col">l'afflux / l'affluence</td><td class="ko-col">쇄도, 몰림 / 엄청난 인파</td><td><code>heure d'affluence</code>(혼잡 시간대)</td></tr>
+          <tr><td class="fr-col">la dégradation</td><td class="ko-col">훼손, 손상, 악화</td><td>7과 3단락</td></tr>
+          <tr><td class="fr-col">un paquebot / une croisière</td><td class="ko-col">대형 유람선 / 크루즈 여행</td><td><code>un passager</code>(승객)</td></tr>
+          <tr><td class="fr-col">débarquer ↔ embarquer</td><td class="ko-col">배에서 내리다 ↔ 배에 타다</td><td><code>accoster</code>(접안하다), <code>faire escale</code>(기항하다)</td></tr>
+          <tr><td class="fr-col">séjourner</td><td class="ko-col">체류하다, 머무르다</td><td><code>rester</code>보다 격식 있는 표현</td></tr>
+          <tr><td class="fr-col">ravi / émerveillé / fasciné</td><td class="ko-col">매우 기쁜 / 넋을 잃은 / 매료된</td><td>반의어: <code>déçu(실망한), mécontent(불만족스러운)</code></td></tr>
+          <tr><td class="fr-col">un prix prohibitif</td><td class="ko-col">터무니없이 비싼 가격</td><td>7과 11단락</td></tr>
+          <tr><td class="fr-col">cavaler</td><td class="ko-col">(구어) 헐레벌떡 뛰어다니다</td><td>= <code>galoper, marcher vite</code></td></tr>
+          <tr><td class="fr-col">en amoureux</td><td class="ko-col">연인끼리</td><td><code>passer un week-end en amoureux</code></td></tr>
+          <tr><td class="fr-col">une douche froide</td><td class="ko-col">찬물을 끼얹은 듯한 큰 실망</td><td>영어 cold shower</td></tr>
+          <tr><td class="fr-col">des hordes de touristes</td><td class="ko-col">관광객 떼(비판적 뉘앙스)</td><td>유사군: <code>afflux, affluence, masse, foule, troupeau</code></td></tr>
+          <tr><td class="fr-col">de pacotille / bas de gamme</td><td class="ko-col">싸구려 (제품/기념품)</td><td>반의어: <code>haut de gamme</code>(고급)</td></tr>
+          <tr><td class="fr-col">les prix montent / grimpent / s'envolent / flambent</td><td class="ko-col">가격이 오르다 / 치솟다 / 폭등하다</td><td>반의어: <code>baissent / chutent / dégringolent</code></td></tr>
+          <tr><td class="fr-col">avoir beau + inf</td><td class="ko-col">아무리 ~해 봤자 소용없다</td><td>= <code>Même si...</code> / <code>..., mais en vain</code> (<code>mais</code> 중복 금지!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>8과 핵심 어휘 · 동의어 · 관용표현</h2>
+      <table>
+        <thead><tr><th style="width:28%">프랑스어 표현</th><th style="width:32%">한국어 뜻</th><th>동의어 / 문법 힌트</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-col">la haute couture ↔ le prêt-à-porter</td><td class="ko-col">고급 맞춤복 ↔ 기성복</td><td><code>prêt-à-porter</code>는 남성 불변(복수는 관사만 <code>les</code>)</td></tr>
+          <tr><td class="fr-col">un mannequin / un modèle</td><td class="ko-col">런웨이 모델 / 피팅 모델</td><td>남녀 구분 없이 <strong>항상 남성명사</strong></td></tr>
+          <tr><td class="fr-col">la fébrilité</td><td class="ko-col">들뜬 분위기, 열기</td><td>8과 1단락</td></tr>
+          <tr><td class="fr-col">à couper le souffle</td><td class="ko-col">숨이 멎을 듯이 멋진</td><td><code>un décor à couper le souffle</code></td></tr>
+          <tr><td class="fr-col">patauger</td><td class="ko-col">(물·진흙 속을) 첨벙거리며 걷다</td><td>8과 2단락</td></tr>
+          <tr><td class="fr-col">seyant(e)</td><td class="ko-col">(옷이) 잘 어울리는, 맵시 나는</td><td>= <code>qui va bien</code></td></tr>
+          <tr><td class="fr-col">échancré(e)</td><td class="ko-col">(옷깃·치마가) 깊게 파인</td><td>8과 4단락</td></tr>
+          <tr><td class="fr-col">brodé(e) / dansant(e) / strict(e)</td><td class="ko-col">자수 놓은 / 하늘거리는 / 절제된</td><td><code>sévère</code>(수수한/엄격한), <code>ravissant(e)</code>(매혹적인)</td></tr>
+          <tr><td class="fr-col">être sous le charme</td><td class="ko-col">매력에 빠지다</td><td><code>séduire</code>(유혹하다), <code>adorer</code>(열광하다)</td></tr>
+          <tr><td class="fr-col">féerique</td><td class="ko-col">요정의, 동화 같은, 환상적인</td><td>8과 마지막 문장</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 2. 파생어·어원·직업명사 ================= -->
+  <section id="v-der" class="panel">
+    <div class="card">
+      <h2>6·7·8과 파생어 &amp; 어원 규칙 총정리</h2>
+      <table>
+        <thead><tr><th style="width:24%">규칙 / 카테고리</th><th style="width:38%">핵심 단어 세트</th><th>출제 포인트</th></tr></thead>
+        <tbody>
+          <tr><td><strong>6과: <code>-c</code> 형용사 여성형</strong><br>(<code>-que, -che</code>)</td><td class="fr-col">public→publique, laïc→laïque, turc→turque, <strong>grec→grecque</strong> / blanc→blanche, sec→sèche</td><td><code>grecque</code>(c 유지!), <code>sèche</code>(악상 è!) 주의</td></tr>
+          <tr><td><strong>6과: 접두사 <code>tri-</code></strong><br>(숫자 3)</td><td class="fr-col">triple, tricolore(삼색기), trimestre(분기/3개월), triangle(삼각형)</td><td>7과 본문 <code>le triple</code>와 연결!</td></tr>
+          <tr><td><strong>7과: 어원 규칙</strong><br>[고어 s → 현대어 <code>^</code>]</td><td class="fr-col">① <strong>côte</strong>: accoster, côtier, côtoyer<br>② <strong>fête</strong>: festin, festival, festivités, festoyer<br>③ <strong>bête</strong>: bestial, bestialité, bestiaire<br>④ <strong>hôpital</strong>: hospitaliser, hospitalisation</td><td>파생어/학술어에는 옛 철자 <code>s</code>가 남아 있음 (7과 연습문제 7번!)</td></tr>
+          <tr><td><strong>7과: 접미사 <code>-phobie</code></strong><br>(혐오/공포)</td><td class="fr-col">touristophobie(관광객 혐오), homophobie(동성애 혐오), xénophobie(외국인 혐오), éco-phobie(환경 공포증)</td><td><code>touriste + o + phobie</code></td></tr>
+          <tr><td><strong>7과: 동사→형용사/명사</strong></td><td class="fr-col">vivre → <strong>vivable</strong>(살기 좋은)<br>décevoir → <strong>déçu(e)</strong>(실망한) / <strong>déception</strong>(실망)<br>créer → <strong>création</strong>(신설)</td><td>파생어 힌트로 빈칸 출제 유력</td></tr>
+          <tr><td><strong>8과: 동사 <code>coudre</code></strong><br>(바느질하다)</td><td class="fr-col">현재: je couds, tu couds, il coud / nous cousons, vous cousez, <strong>ils/elles cousent</strong> (pp. <strong>cousu</strong>)<br>파생어: <strong>la couture</strong>, <strong>un couturier / une couturière</strong></td><td>8과 마지막 문장 <code>à celles qui <strong>cousent</strong></code>!</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>8과 패션 하우스 · 아틀리에 전문 직업명사</h2>
+      <table>
+        <thead><tr><th>남성형</th><th>여성형</th><th>한국어 직업명</th><th>문법 노트</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-col">un couturier</td><td class="fr-col">une couturière</td><td class="ko-col">패션 디자이너 · 재단사</td><td>← <code>coudre / couture</code></td></tr>
+          <tr><td class="fr-col">une petite main</td><td class="fr-col">une petite main</td><td class="ko-col">아틀리에 숙련 재봉사</td><td>남녀 공용 <strong>항상 여성형</strong></td></tr>
+          <tr><td class="fr-col">un brodeur</td><td class="fr-col">une brodeuse</td><td class="ko-col">자수 장인</td><td>← <code>broder / brodé(e) / broderie</code></td></tr>
+          <tr><td class="fr-col">un bottier</td><td class="fr-col">une bottière</td><td class="ko-col">수제화 장인 (부츠·구두)</td><td>← <code>botte</code>(부츠)</td></tr>
+          <tr><td class="fr-col">un gantier</td><td class="fr-col">une gantière</td><td class="ko-col">장갑 장인</td><td>← <code>gant</code>(장갑)</td></tr>
+          <tr><td class="fr-col">un modiste</td><td class="fr-col">une modiste</td><td class="ko-col">여성용 모자 디자이너</td><td>남녀 동형 (일반 모자: chapelier)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 3. 본문 빈칸 완성 워크북 ================= -->
+  <section id="v-wb" class="panel">
+    <div class="card">
+      <h2>실전 형식 본문 빈칸 완성 워크북 (한국어 / 불어 동의어 / 파생어 힌트)</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">실제 시험과 동일하게 본문 문장에 힌트를 제시했습니다. 악상(<code>é, è, ê</code>)과 성수일치까지 정확히 적어 보세요!</p>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[6과-1]</strong> Dans une première partie, elle nous <span class="blank-slot"></span> <span class="hint-pill">생생하게 묘사하다 / dépeindre</span> la vie quotidienne des femmes. Elle <span class="blank-slot"></span> <span class="hint-pill">동의어: met l'accent sur, insiste sur</span> le fait qu'à cette époque...</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">dépeint / souligne</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[6과-2]</strong> L'auteure <span class="blank-slot"></span> <span class="hint-pill">동의어: aborde le sujet lui-même, le cœur du problème (5단어)</span> : elle démontre très bien que, dès le début de la Révolution, les femmes sont présentes.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">entre dans le vif du sujet</span> (본문 원문: <code>entre ensuite dans le vif du sujet</code>)</div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[6과-3]</strong> Elle <span class="blank-slot"></span> <span class="hint-pill">동의어: raconte, relate un événement passé</span> très minutieusement les relations que cette Société <span class="blank-slot"></span> <span class="hint-pill">동의어: maintient</span> avec les différents groupes révolutionnaires.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">retrace / entretient</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[6과-4]</strong> L'auteure <span class="blank-slot"></span> <span class="hint-pill">동의어: fait apparaître / 문제를 제기하다</span> un point très curieux : alors qu'elles exigent de pouvoir porter les armes..., elles ne <span class="blank-slot"></span> <span class="hint-pill">요구하다 (단순미래)</span> pas le droit de vote.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">soulève / revendiqueront</span> (<code>soulever</code> 3인칭 단수 <code>è</code> 악상 주의!)</div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[6과-5]</strong> Cet <span class="blank-slot"></span> <span class="hint-pill">동의어: livre (학술 저서)</span> fort bien écrit, n'est jamais <span class="blank-slot"></span> <span class="hint-pill">동의어: prétentieux</span> ou <span class="blank-slot"></span> <span class="hint-pill">동의어: lourd</span>. C'est une <span class="blank-slot"></span> <span class="hint-pill">정보의 보물창고 (3단어)</span> aussi bien pour les historiens que pour le <span class="blank-slot"></span> <span class="hint-pill">일반 대중</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">ouvrage / pédant / pesant / mine d'informations / grand public</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[7과-1]</strong> Un week-end <span class="blank-slot"></span> <span class="hint-pill">연인끼리</span>. Cela a été une <span class="blank-slot"></span> <span class="hint-pill">찬물을 끼얹은 듯한 큰 실망 (2단어)</span> malgré le temps <span class="blank-slot"></span> <span class="hint-pill">파생어: soleil (맑은)</span>. Quelle <span class="blank-slot"></span> <span class="hint-pill">파생어: décevoir (실망)</span> !</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">en amoureux / douche froide / ensoleillé / déception</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[7과-2]</strong> Mais l'<span class="blank-slot"></span> <span class="hint-pill">관광객의 대거 유입/쇄도</span> massif de touristes compte aussi pour beaucoup dans la <span class="blank-slot"></span> <span class="hint-pill">훼손, 악화</span> de la ville. Venise, 50 000 habitants (il y en avait le <span class="blank-slot"></span> <span class="hint-pill">접두사 tri- : 3배</span>).</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">afflux / dégradation / triple</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[7과-3]</strong> Des <span class="blank-slot"></span> <span class="hint-pill">관광객 떼(비판적)</span> de touristes... mené de main de maître par quelque guide qui <span class="blank-slot"></span> <span class="hint-pill">동의어: galope, marche vite</span> en tête du groupe... souvenirs <span class="blank-slot"></span> <span class="hint-pill">동의어: bas de gamme (싸구려)</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">hordes / cavale / de pacotille</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[7과-4]</strong> « On veut refaire de notre ville une vraie ville, une ville <span class="blank-slot"></span> <span class="hint-pill">파생어: vivre (살기 좋은)</span>, humaine. » Les Vénitiens <span class="blank-slot"></span> <span class="hint-pill">아무리 항의해 봤자 소용없다 (3단어)</span> depuis des années... les très gros bateaux devraient <span class="blank-slot"></span> <span class="hint-pill">공통어근: côte (접안하다)</span> à leur nouveau terminal.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">vivable / ont beau protester / accoster</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[7과-5]</strong> ... pour éviter que le prix des appartements, déjà <span class="blank-slot"></span> <span class="hint-pill">터무니없이 비싼</span>, ne <span class="blank-slot"></span> <span class="hint-pill">가격이 가파르게 오르다 / grimper</span> plus encore. ... aux boutiques de souvenirs <span class="blank-slot"></span> <span class="hint-pill">반의어: haut de gamme</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">prohibitif / grimpe / bas de gamme</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[8과-1]</strong> La collection <span class="blank-slot"></span> <span class="hint-pill">기성복 (Ready to wear)</span> s'est déroulée dans la <span class="blank-slot"></span> <span class="hint-pill">들뜬 열기</span> habituelle. ... dans un décor <span class="blank-slot"></span> <span class="hint-pill">숨이 멎을 듯한 (4단어)</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">prêt-à-porter / fébrilité / à couper le souffle</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[8과-2]</strong> On est loin de la coupe <span class="blank-slot"></span> <span class="hint-pill">단정하고 절제된</span>, du tweed épais et si peu <span class="blank-slot"></span> <span class="hint-pill">동의어: qui va bien (맵시 나는)</span>. La veste est parfois largement <span class="blank-slot"></span> <span class="hint-pill">깊게 파인</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">stricte / seyant / échancrée</span></div>
+    </div>
+
+    <div class="wb-item">
+      <div class="wb-fr"><strong>[8과-3]</strong> Nous étions tous <span class="blank-slot"></span> <span class="hint-pill">매력에 빠진 (3단어)</span>. Bravo aussi aux <span class="blank-slot"></span> <span class="hint-pill">아틀리에 숙련 재봉사</span>, à celles qui <span class="blank-slot"></span> <span class="hint-pill">동사: coudre 현재 3인칭 복수</span>, aux <span class="blank-slot"></span> <span class="hint-pill">자수 장인</span>, aux <span class="blank-slot"></span> <span class="hint-pill">수제화 장인</span>, aux <span class="blank-slot"></span> <span class="hint-pill">모자 디자이너</span>... un spectacle <span class="blank-slot"></span> <span class="hint-pill">동화 같은, 환상적인</span>.</div>
+      <button class="btn-ans" onclick="toggleAns(this)">정답 보기</button>
+      <div class="ans-box"><span class="ans-key">sous le charme / petites mains / cousent / brodeurs / bottiers / modistes / féerique</span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleHide(cls, btn, offTxt, onTxt) {
+    document.body.classList.toggle(cls);
+    btn.textContent = document.body.classList.contains(cls) ? onTxt : offTxt;
+  }
+  function toggleAns(btn) {
+    const box = btn.nextElementSibling;
+    const isShown = box.classList.toggle('show');
+    btn.textContent = isShown ? '정답 숨기기' : '정답 보기';
+  }
+  let allShown = false;
+  function toggleAllAns() {
+    allShown = !allShown;
+    document.querySelectorAll('.ans-box').forEach(box => {
+      box.classList.toggle('show', allShown);
+      const btn = box.previousElementSibling;
+      if (btn && btn.classList.contains('btn-ans')) btn.textContent = allShown ? '정답 숨기기' : '정답 보기';
+    });
+    document.getElementById('btn-all').textContent = allShown ? '빈칸 정답 모두 숨기기' : '빈칸 정답 모두 보기';
+  }
+</script>
+</body>
+</html>
